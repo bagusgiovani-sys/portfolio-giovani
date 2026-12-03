@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { MessageCircle, X } from 'lucide-react'
+import { motion, useReducedMotion } from 'framer-motion'
 
 type Message = { role: 'user' | 'assistant'; text: string }
 
@@ -11,10 +12,21 @@ export default function PortfolioChat() {
   const [busy, setBusy] = useState(false)
   const [messages, setMessages] = useState<Message[]>([{ role: 'assistant', text: 'Hey! I’m Gio. Ask me about my work, skills, or projects.' }])
   const messagesRef = useRef<HTMLDivElement>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const greetingRef = useRef<HTMLButtonElement>(null)
+  const reduceMotion = useReducedMotion()
   useEffect(() => {
     const element = messagesRef.current
     if (element) element.scrollTop = element.scrollHeight
   }, [messages, busy, open])
+  useEffect(() => {
+    if (open) inputRef.current?.focus()
+  }, [open])
+
+  function closeChat() {
+    setOpen(false)
+    requestAnimationFrame(() => greetingRef.current?.focus())
+  }
 
   async function send(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -32,12 +44,13 @@ export default function PortfolioChat() {
     } finally { setBusy(false) }
   }
 
-  return <div className="portfolio-chat" onTouchStart={event => event.stopPropagation()} onTouchEnd={event => event.stopPropagation()} onKeyDown={event => { if (event.key === 'Escape' && open) { event.stopPropagation(); setOpen(false) } }}>
-    {open && <section className="portfolio-chat-panel" aria-label="Portfolio chat">
-      <div className="portfolio-chat-header"><div><strong>Chat with Gio</strong><small>AI portfolio assistant</small></div><button type="button" aria-label="Close chat" onClick={() => setOpen(false)}><X size={20} /></button></div>
-      <div ref={messagesRef} className="portfolio-chat-messages" aria-live="polite">{messages.map((message, index) => <p key={index} className={`portfolio-chat-message portfolio-chat-${message.role}`}>{message.text}</p>)}{busy && <p className="portfolio-chat-message portfolio-chat-assistant">Thinking…</p>}</div>
-      <form onSubmit={send} className="portfolio-chat-form"><label className="sr-only" htmlFor="portfolio-chat-input">Your message</label><input id="portfolio-chat-input" value={input} onChange={event => setInput(event.target.value)} maxLength={1000} placeholder="Ask a question…" /><button type="submit" disabled={busy || !input.trim()}>Send</button></form>
-    </section>}
-    <button type="button" className="portfolio-chat-trigger" aria-expanded={open} onClick={() => setOpen(value => !value)}><MessageCircle size={18} aria-hidden="true" /> {open ? 'Close chat' : 'Chat with me!'}</button>
+  return <div className="portfolio-chat" onTouchStart={event => event.stopPropagation()} onTouchEnd={event => event.stopPropagation()} onKeyDown={event => { if (event.key === 'Escape' && open) { event.stopPropagation(); closeChat() } }}>
+    <motion.div layout={!reduceMotion} transition={{ duration: reduceMotion ? 0 : 0.25, ease: 'easeOut' }} className={`portfolio-chat-bubble ${open ? 'is-chatting' : ''}`}>
+      {!open ? <button ref={greetingRef} type="button" className="portfolio-chat-greeting" aria-expanded={false} aria-controls="portfolio-chat-content" onClick={() => setOpen(true)}><span>Let’s team up and conquer the world!</span><MessageCircle size={15} aria-hidden="true" /><small>Tap to chat</small></button> : <section id="portfolio-chat-content" aria-label="Chat with Gio">
+        <div className="portfolio-chat-bubble-header"><span>GIO / AI ASSISTANT</span><button type="button" aria-label="Close chat" onClick={closeChat}><X size={17} /></button></div>
+        <div ref={messagesRef} className="portfolio-chat-conversation" aria-live="polite" aria-busy={busy}>{messages.map((message, index) => <p key={index} className={`chat-line chat-line-${message.role}`}><strong>{message.role === 'user' ? 'YOU' : 'GIO'}</strong>{message.text}</p>)}{busy && <p className="chat-line chat-line-assistant chat-thinking"><strong>GIO</strong><span>Thinking<span className="chat-dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></span><span className="sr-only">, waiting for a response</span></p>}</div>
+        <form onSubmit={send} className="portfolio-chat-composer"><label className="sr-only" htmlFor="portfolio-chat-input">Your message</label><input ref={inputRef} id="portfolio-chat-input" value={input} onChange={event => setInput(event.target.value)} maxLength={1000} placeholder="Ask me anything…" /><button type="submit" disabled={busy || !input.trim()} aria-label="Send message">↗</button></form>
+      </section>}
+    </motion.div>
   </div>
 }

@@ -26,7 +26,7 @@ export default function PortfolioTheme({ children }: { children: React.ReactNode
   useEffect(() => { document.documentElement.dataset.portfolioTheme = theme; document.documentElement.dataset.portfolioMotion = motionEnabled ? 'on' : 'off' }, [theme, motionEnabled])
   useEffect(() => {
     if (!intro) return
-    const timer = window.setTimeout(() => setIntro(false), reduce ? 100 : 2600)
+    const timer = window.setTimeout(() => setIntro(false), reduce ? 1500 : 2600)
     const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') setIntro(false) }
     window.addEventListener('keydown', escape)
     return () => { window.clearTimeout(timer); window.removeEventListener('keydown', escape) }

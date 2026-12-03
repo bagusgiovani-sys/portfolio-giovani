@@ -16,7 +16,7 @@ The user wants ticker treatments to vary by section, including circular text, ti
 
 ### Portfolio chatbot
 
-The user wants an AI chatbot and prefers a free tier. Default scope is answering questions about Giovani and the portfolio; broader scope is pending clarification. Use a server-side API key, ground answers in portfolio content, and handle missing configuration and exhausted quotas gracefully. Google Gemini offers a limited free tier; availability and limits depend on the account and may change. No API key should be committed or sent to the browser.
+The user wants the existing speech bubble to expand in place into an AI chatbot, with typing, waiting, and reply states, rather than opening a separate window. Default scope is answering questions about Giovani and the portfolio. Use a server-side API key, ground answers in portfolio content, and handle missing configuration and exhausted quotas gracefully. Google Gemini offers a limited free tier; availability and limits depend on the account and may change. No API key should be committed or sent to the browser.
 
 ### First-visit tutorial
 

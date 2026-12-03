@@ -1,5 +1,11 @@
 # progress.md — Development Log
 
+## Session: 2026-12-04 — Intro and deployment report
+
+- User clarified that the existing hero speech bubble itself should expand and change state for chat rather than opening a separate panel. Reworked the bubble to expand in place, display messages, accept input, and show an animated waiting state; respects reduced motion.
+- User reported the deployed chat says it is not configured and that the intro flashes while site animations do not move. The chat message is returned when `GEMINI_API_KEY` is absent from the server environment; the key configured locally is not automatically available in Vercel. Asked whether the Production environment variable was added and the site redeployed. Do not expose the key.
+- Found that `PortfolioTheme` follows the device's reduced-motion preference and previously dismissed the reduced-motion intro after only 100 ms, which can cause the reported flash. Increased that duration to 1.5 seconds while keeping reduced-motion support. Whether reduced motion is enabled on the user's device, and whether that explains the missing animations, remains unconfirmed; asked which device and setting they are using. Do not claim this fixes missing animation for all visitors.
+
 ## Resume here — 2026-12-04
 
 - Active checkout: `C:/Exodus/Projects/portfolio-giovani`, branch `main`. The full Retro Neo design was recovered from the separate `D:/Exoduseus/Skopos/portfolio-giovani-push` checkout and is already committed and pushed as `c374c97`. Do not repeat the earlier mistake of treating the old Original layout as the complete design. Historical notes below describe intermediate states and are superseded by this handoff.
