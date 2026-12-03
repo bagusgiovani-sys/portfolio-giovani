@@ -26,6 +26,7 @@ Develop a distinctive interactive experience for each section, informed by the e
 1. Add a compact, accessible chat UI grounded in portfolio content and a server-only Gemini API route.
 2. Configure the key through a private environment variable; limit input size and handle missing configuration, quota exhaustion and provider errors.
 3. Check UI and API behavior, including missing-key and free-tier quota failures. Provider credentials and quota availability must be supplied by the owner for live AI responses.
+4. Evolve the same hero bubble into the desktop/mobile chat interaction, using the existing portrait for a close-up and the pixel transition, with mobile cards stacked on the right. Verify navigation and reduced-motion behavior.
 
 ## Section ticker direction
 

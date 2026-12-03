@@ -16,7 +16,7 @@ The user wants ticker treatments to vary by section, including circular text, ti
 
 ### Portfolio chatbot
 
-The user wants the existing speech bubble to expand in place into an AI chatbot, with typing, waiting, and reply states, rather than opening a separate window. Default scope is answering questions about Giovani and the portfolio. Use a server-side API key, ground answers in portfolio content, and handle missing configuration and exhausted quotas gracefully. Google Gemini offers a limited free tier; availability and limits depend on the account and may change. No API key should be committed or sent to the browser.
+The hero's black “Let's talk” speech bubble expands into an AI chatbot, with typing, waiting, and reply states. On mobile, the button sits to the left of the portrait; activating it uses the pixel transition, replaces the hero copy with chat, and shows a close-up of the same portrait. The three floating cards form a vertical column to the portrait's right. On desktop, activation expands the bubble and refreshes the portrait to a close-up. Default scope is answering questions about Giovani and the portfolio. Use a server-side API key, ground answers in portfolio content, and handle missing configuration and exhausted quotas gracefully. Google Gemini offers a limited free tier; availability and limits depend on the account and may change. No API key should be committed or sent to the browser.
 
 ### First-visit tutorial
 

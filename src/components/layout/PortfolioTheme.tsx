@@ -1,14 +1,11 @@
 ﻿'use client'
-import { createContext, useContext, useEffect, useState, useSyncExternalStore } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 
 type Theme = 'original' | 'retro'
 const ThemeContext = createContext<Theme>('original')
 const MotionContext = createContext(true)
 const PickerContext = createContext<{ theme: Theme; change: (value: Theme) => void }>({ theme: 'original', change: () => {} })
-const subscribeMotion = (callback: () => void) => { const media = window.matchMedia('(prefers-reduced-motion: reduce)'); media.addEventListener('change', callback); return () => media.removeEventListener('change', callback) }
-const motionSnapshot = () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-const serverMotionSnapshot = () => true
 export const usePortfolioMotion = () => useContext(MotionContext)
 export const usePortfolioTheme = () => useContext(ThemeContext)
 export function ThemePicker() {
@@ -20,7 +17,7 @@ export function ThemePicker() {
 export default function PortfolioTheme({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>('retro')
   const [intro, setIntro] = useState(true)
-  const motionEnabled = useSyncExternalStore(subscribeMotion, motionSnapshot, serverMotionSnapshot)
+  const motionEnabled = true
   const reduce = !motionEnabled
   useEffect(() => { const frame = requestAnimationFrame(() => { try { if (localStorage.getItem('portfolio-theme') === 'original') { setTheme('original'); setIntro(false) } } catch {} }); return () => cancelAnimationFrame(frame) }, [])
   useEffect(() => { document.documentElement.dataset.portfolioTheme = theme; document.documentElement.dataset.portfolioMotion = motionEnabled ? 'on' : 'off' }, [theme, motionEnabled])
