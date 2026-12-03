@@ -1,5 +1,15 @@
 # progress.md — Development Log
 
+## Session: 2026-12-03 — Project documentation and interaction direction
+
+- Project highlight brainstorm: the user wants the GIF to take more of the available screen in the project window, with smaller, more compact text and information. Inspected `FeaturedProjects`, `ProjectCarouselCard`, and `CardCarousel`: the active preview uses 34% of desktop carousel width or 60% on mobile; the GIF is cropped and scaled, and detailed information appears below. Recorded the direction and open layout question in the [PRD](docs/PRD.md) and [plan](docs/PLAN.md); no implementation yet.
+- Brainstorm clarification: the user says scratch is for the art-style archive, technically the “send section.” The exact section reference and scratch behavior still need clarification; recorded in the [PRD](docs/PRD.md).
+- The user wants each portfolio section to have a distinctive interactive experience related to the art-style direction, and wants brainstorming preserved during the session.
+- Inspected the home-page section list and interaction handlers. About includes draggable mobile tickers and a map magnifier; Skills and Projects have carousels; Why Me expands comparisons; Testimonials supports swipe/navigation; FAQ expands answers; Contact has a form and feedback modal. The checked-in notes and section code did not reveal the earlier section-by-section brainstorm or a scratch interaction.
+- Added [project working rules](AGENTS.md), a [PRD](docs/PRD.md), [system design](docs/SYSTEM_DESIGN.md), [data model](docs/DATA_MODEL.md), and [step-by-step plan](docs/PLAN.md). The existing project has no application database, so the data-model document explains why a database ERD does not apply.
+- Next: clarify the archive's scratch behavior and the “send section” reference and recover prior ideas, record section concepts and decisions as they are discussed, then design, implement, and validate agreed changes. No new section interaction has been implemented in this documentation update.
+- Validation: inspected the current section list, interaction handlers, art-style provider, notes, and git status; documentation-only change.
+
 ---
 
 ## Session: 2026-05-03
