@@ -2,7 +2,8 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Check, Code2, Globe2, Workflow } from 'lucide-react'
-import { usePortfolioMotion } from '@/components/layout/PortfolioTheme'
+import { useHeroPortrait, usePortfolioMotion } from '@/components/layout/PortfolioTheme'
+import { heroPortraits } from '@/lib/hero-portraits'
 import PortfolioChat from '@/components/layout/PortfolioChat'
 
 const cards = [
@@ -12,6 +13,8 @@ const cards = [
 ]
 export default function RetroHero() {
   const reduce = !usePortfolioMotion()
+  const { portrait } = useHeroPortrait()
+  const portraitImage = heroPortraits.find(item => item.id === portrait) ?? heroPortraits[0]
   const [selected, setSelected] = useState<number | null>(null)
   const [wipe, setWipe] = useState(0)
   const [direction, setDirection] = useState(1)
@@ -19,6 +22,7 @@ export default function RetroHero() {
   const [chatWipe, setChatWipe] = useState(0)
   const active = selected === null ? null : cards[selected]
   function selectCard(index: number) {
+    if (chatOpen) changeChat(false)
     setDirection(selected === null || index >= selected ? 1 : -1)
     setSelected(index)
     setWipe(value => value + 1)
@@ -41,13 +45,12 @@ export default function RetroHero() {
         </div>
         {!reduce && wipe > 0 && <div className={`pixel-reveal hero-pixel-reveal ${direction > 0 ? 'pixel-reveal-next' : 'pixel-reveal-prev'}`} key={wipe} aria-hidden="true">{Array.from({length: 6}, (_, i) => <i key={i} style={{ '--row': i } as React.CSSProperties} />)}</div>}
       </motion.div>
-      <div className="retro-figure-frame"><div className="retro-orbit" aria-hidden="true" /><div className="retro-portrait-crop"><img src="/assets/art-style-reference/retro-neo-giovani-personal-v7.png" alt="Illustration of Bagus Giovani wearing a grey campus jacket and using a laptop" /></div></div>
+      <div className="retro-figure-frame"><div className="retro-orbit" aria-hidden="true" /><div className="retro-portrait-crop"><img src={portraitImage.src} alt={`Illustration of Bagus Giovani holding a laptop: ${portraitImage.label}`} />{!reduce && chatWipe > 0 && <div className="pixel-reveal hero-chat-wipe" key={chatWipe} aria-hidden="true">{Array.from({ length: 6 }, (_, i) => <i key={i} style={{ '--row': i } as React.CSSProperties} />)}</div>}</div></div>
       <PortfolioChat open={chatOpen} onOpenChange={changeChat} />
       <div className="retro-cards">{cards.map(({icon: Icon, label, index}, i) => <button type="button" className={`retro-float retro-float-${i + 1}`} key={index} aria-pressed={selected === i} onClick={() => selectCard(i)}>
-        <motion.span className="retro-float-fill" initial={{ backgroundColor: i === 0 ? '#c4c7c5' : '#fafaf7' }} animate={selected === i ? { backgroundColor: '#b5bab7' } : reduce ? { backgroundColor: '#fafaf7' } : { backgroundColor: [0, 1, 2, 0].map(activeIndex => activeIndex === i ? '#c4c7c5' : '#fafaf7') }} transition={selected === i || reduce ? { duration: .2 } : { duration: 4.68, repeat: Infinity, ease: 'linear', times: [0, 1 / 3, 2 / 3, 1] }} />
+        <span className="retro-float-fill" aria-hidden="true" />
         <Icon aria-hidden="true" /><span className="retro-float-text"><small>{index}</small><strong>{label}</strong></span><Check size={17} aria-hidden="true" /><span className="retro-card-accent" aria-hidden="true"><i className="retro-card-strip" /><i className="retro-card-spinner" /></span>
       </button>)}</div>
-      {!reduce && chatWipe > 0 && <div className="pixel-reveal hero-chat-wipe" key={chatWipe} aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i key={i} style={{ '--row': i } as React.CSSProperties} />)}</div>}
     </div>
     <div className="retro-ticker" aria-hidden="true"><div>{Array.from({length: 4}, (_, i) => <span key={i}>CUSTOM DESIGN <b>✦</b> PRODUCT ENGINEER <b>✦</b> AI AGENT ORCHESTRATION <b>✦</b> GLOBAL PROJECTS <b>✦</b> </span>)}</div></div>
   </section>

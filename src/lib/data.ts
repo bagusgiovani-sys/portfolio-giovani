@@ -288,6 +288,16 @@ export const experienceData = {
       period: '2022–2023',
       description: 'Guided students in building Python-based projects, including 2D RPGs and space shooter games, while strengthening problem-solving and programming fundamentals.',
     },
+    {
+      id: 4,
+      company: 'Kolonial Koffie',
+      about: 'Career experience',
+      logo: '',
+      logoSize: { width: 0, height: 0 },
+      role: 'Role to be confirmed',
+      period: 'Dates to be confirmed',
+      description: 'Details about this experience are coming soon.',
+    },
   ] satisfies Experience[],
 }
 

@@ -41,11 +41,11 @@ export default function ProjectCarouselCard({ item, position, isHovered, onHover
             animate={{ scale: mediaFocused ? 1 : imgHovered ? 1.15 : 1.1 }}
             transition={{ duration: 0.4, ease: 'easeOut' }}
           >
-            <Image src={item.image} alt={item.title} fill className={mediaFocused ? 'object-contain bg-black' : 'object-cover'} onError={() => setImageError(true)} />
+            <Image src={item.image} alt={item.title} fill className={mediaFocused ? 'object-contain bg-black' : 'object-cover'} style={/\.gif(?:[?#]|$)/i.test(item.image) ? { transform: 'scale(1.05)' } : undefined} onError={() => setImageError(true)} />
           </motion.div>
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-muted">
-            <p className="text-3xl text-muted-foreground">Project Image</p>
+            <p className="text-3xl text-muted-foreground">Coming Soon</p>
           </div>
         )}
         <div className="absolute top-3 left-3 right-3 flex justify-between z-10">

@@ -6,9 +6,36 @@ The full Retro Neo design was recovered from `D:/Exoduseus/Skopos/portfolio-giov
 
 ## Current objective
 
+Use existing project and career records to expand the Retro toolkit, add a pixel icon for each skill, and make career descriptions drop from the selected node with an animated dotted connector. The Kolonial Koffie node is present with placeholders; replace them with verified details when provided.
+
+Fix the requested skill and Approach pixel transitions, including when portfolio motion is enabled on a device with reduced-motion settings; revise the introduction to explain Gio's approach to solving problems through products, and verify the implementation.
+
+Place the open hero chat over the collapsed hero copy on desktop and mobile; add a three-square animated waiting indicator, respecting reduced motion, and verify the build.
+
+Strengthen the skill pixel refresh on every selection; expand the Approach book into seven chapters, each with matching animated pixel artwork; preserve keyboard controls and reduced-motion support, then verify the build.
+
+Add a pixel refresh to each skill detail load; rebuild Approach as an accessible, responsive four-chapter book with stepped page-turn animation and reduced-motion support; run production and lint checks.
+
+Secret portrait selector: create the cooler, cel-shaded portrait as a separate asset; add a case-insensitive command and accessible selection control to the expanded portal; share and persist the selection for the hero; verify the build and responsive behavior in code.
+
+Create a separate relaxed portrait variation, hide the hero caption on mobile, remove vertical scene-swipe navigation while retaining horizontal swipes and normal scrolling, then verify the build.
+
+Hero chat refinement: anchor the smaller bubble beside the portrait on desktop and mobile, animate its dimensions with the portal's easing, and constrain the pixel refresh to the portrait crop. Verify build and keyboard/chat behavior in code; user reviews visuals.
+
+1. Add the TCS Coffee entry to shared project data, with a clearly labeled coming-soon visual in both project presentations.
+2. Add a Retro Neo pixel cursor and bounded mouse trail, with native input cursors and reduced-motion support.
+3. Run a production build and targeted checks; user reviews the visuals.
+
 Develop a distinctive interactive experience for each section, informed by the existing art-style direction. The earlier section-by-section brainstorm is not present in the checked-in documentation; its specifics remain open.
 
 ## Scratch reveal and FAQ
+
+1. Keep unlocked styles in the Retro experience while scenes mount and unmount.
+2. Show selectable unlocked styles beneath the description; select an unlocked style without restarting the scratch card.
+3. Make 75% completion visibly refresh the whole card with pixel blocks before revealing it, with an instant reduced-motion path.
+4. Check scratch completion, switching and scene re-entry, and run the build.
+5. Refine the three archive previews: reposition Cyber Viber's orbit, enlarge Retro Neo and animate its tickers, and add Moony-logy floating cards.
+6. Further shrink the Cyber Viber circle and add a drifting square; reduce Retro Neo's image zoom and correct the ticker track's vertical writing-mode layout.
 
 1. Update the FAQ to describe collaboration from Figma and independent art-style design.
 2. Locate the missing scratch archive implementation, then replace the abrupt 75%-to-complete jump with a pixel refresh transition, respecting reduced motion and input methods.

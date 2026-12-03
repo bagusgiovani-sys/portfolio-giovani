@@ -10,21 +10,43 @@ The home page contains Hero, About, Skills, Why Me, Projects, Experience, Testim
 
 ## Interaction direction
 
+The closed hero chat sits beside the portrait. Opening it replaces the title and description with the conversation window on desktop and mobile; the portrait refresh pixels stay inside the image area. Show an animated three-square thinking indicator while waiting for a reply.
+
+Hero cards turn grey on hover or keyboard focus, rather than cycling automatically. Selecting a card closes the chat if necessary and reveals that card's title and description. The speech-bubble pointer extends toward the portrait.
+
+On mobile, hide the extra caption beneath the hero description and give the portrait, floating cards, and chat bubble more space below the copy. MoonByte's project preview uses the supplied GIF.
+
+The hero portrait has a relaxed variation, with a black-and-white high-collared retro kemeja, wavy hair, the face angled toward the laptop and eyes toward the viewer. Vertical swipes scroll within a scene rather than changing scenes; horizontal navigation remains available.
+
+The expanded Dynamic Portal includes a small command box to the left of its center. The case-insensitive command `expeliarmus` reveals a hero-portrait selector. Selection updates the actual Retro Neo hero and persists on that browser; existing portraits remain available. The command is a playful easter egg, not authentication. A new variation has a cooler expression and flatter cel-shaded skin.
+
+Place the art-style picker directly after the portal's last navigation tab and animate its menu as a sliding dropdown.
+
+Retro Neo uses a pixel-art cursor and a short GSAP-animated pixel trail for mouse users. Preserve normal text and input cursors, touch operation, and reduced-motion preferences. Add TCS Coffee to the shared featured projects with a coming-soon preview until its GIF and verified project details are available.
+
 **Recovery correction:** the full Retro Neo design was located in the separate local `portfolio-giovani-push` checkout and restored into this workspace. Earlier statements that the scratch scene or Dynamic Portal could not be found described the wrong checkout and are superseded.
 
-The user wants ticker treatments to vary by section, including circular text, tilted vertical text, and flying word stripes instead of repeating horizontal strips. In the hero, the ticker should be a horizontal layer below the circular portrait frame. The chatbot should open from the speech bubble by Giovani's head and answer in his voice, including “My name is Bagus Gio, you can call me Gio.” The exact mapping of the other ticker treatments to sections is not yet agreed.
+The user wants ticker treatments to vary by section, including circular text, tilted vertical text, and flying word stripes instead of repeating horizontal strips. In the hero, the ticker should be a horizontal layer below the circular portrait frame. The chatbot opens from the speech bubble by Giovani's head and identifies as VanGio, an assistant created by Gio. The exact mapping of the other ticker treatments to sections is not yet agreed.
 
 ### Portfolio chatbot
 
-The hero's black “Let's talk” speech bubble expands into an AI chatbot, with typing, waiting, and reply states. On mobile, the button sits to the left of the portrait; activating it uses the pixel transition, replaces the hero copy with chat, and shows a close-up of the same portrait. The three floating cards form a vertical column to the portrait's right. On desktop, activation expands the bubble and refreshes the portrait to a close-up. Default scope is answering questions about Giovani and the portfolio. Use a server-side API key, ground answers in portfolio content, and handle missing configuration and exhausted quotas gracefully. Google Gemini offers a limited free tier; availability and limits depend on the account and may change. No API key should be committed or sent to the browser.
+The hero's black “Let's talk” speech bubble opens VanGio, an AI assistant created by Gio, with typing, waiting, and reply states. Activating it replaces the hero copy with chat and shows a close-up of the same portrait on both desktop and mobile. The three floating cards form a vertical column to the portrait's right on mobile. Default scope is answering questions about Giovani and the portfolio. Use a server-side API key, ground answers in portfolio content, and handle missing configuration and exhausted quotas gracefully. Google Gemini offers a limited free tier; availability and limits depend on the account and may change. No API key should be committed or sent to the browser.
+
+VanGio's personality is thoughtful, strategic, concise and kind, with occasional light, respectful sarcasm when provoked. It remains clear that VanGio is Gio's assistant and grounds factual answers in portfolio content.
 
 ### First-visit tutorial
 
-On a visitor's first visit, show a two-step tutorial after the splash: first identify the art-style selector, then explain the Dynamic Portal navigation. Dim the rest of the page, highlight the relevant control and tutorial window, and connect them with dotted lines. Support desktop and mobile, keyboard navigation, dismissal, reduced motion, and persistence of completion. The user clarified that the current top navbar is the Dynamic Portal.
+On a visitor's first visit, show a two-step tutorial after the splash: first explain the Dynamic Portal navigation, then open it and identify the art-style selector beside the last tab. Dim the rest of the page, highlight the relevant control and tutorial window, and connect them with dotted lines. Support desktop and mobile, keyboard navigation, dismissal, reduced motion, and persistence of completion. The user clarified that the current top navbar is the Dynamic Portal.
 
 On mobile, hide Explore and Let's Talk in the Retro Neo hero, move the portrait higher, layer the floating cards behind it, and place the first four Dynamic Portal links on the same row as its trigger.
 
-The scratch archive uses a pixel refresh animation after reaching 75%, with immediate completion for reduced motion. The FAQ communicates both pixel-perfect Figma collaboration and Giovani's ability to create his own art style and design independently.
+The scratch archive uses a visible pixel refresh animation after reaching 75%, with immediate completion for reduced motion. Unlocked styles appear as buttons below the description; selecting one restores its revealed image and text. Unlocks remain available while navigating scenes during the current page session. The FAQ communicates both pixel-perfect Figma collaboration and Giovani's ability to create his own art style and design independently.
+
+The archive previews include floating cards for Moony-logy, a smaller Cyber Viber orbit and moving square particle, and a Retro Neo image with moving ticker strips.
+
+The skill detail window plays an obvious pixel refresh whenever a skill is selected. Each Approach page turn uses a pixel refresh and stepped page animation, with pixel art on the left matching each chapter on the right. Its chapters cover problem identification, client and user needs, translating needs into features, planning, building, performance and safety, and a final distinctive visual direction. When portfolio motion is explicitly enabled, these requested transitions run even when the operating system requests reduced motion; turning portfolio motion off disables them.
+
+Expand the toolkit using technologies supported by the portfolio's existing project and experience records, with a concept-specific pixel icon for each selected skill. The career map includes Kolonial Koffie with role and dates marked pending until confirmed, and reveals its selected description below a dotted connector from the selected node.
 
 The user wants each section to feel interactive and unique, in the context of the art-style experience. The user clarified that the scratch interaction is for the art-style archive, described as technically the “send section.” The exact meaning of “send section” and the interaction details need clarification. The rest of the earlier brainstorming could not be recovered from the checked-in notes or section code; do not treat a new interpretation as an agreed design.
 
@@ -35,6 +57,8 @@ Existing interaction baseline: About has draggable mobile tickers, photo control
 The user wants the project window to prioritize the GIF, using more of the available screen area for the project visual, with smaller, less space-consuming text and information. Keep the project information accessible and legible. The current implementation uses a larger in-section preview and a compact expandable details panel.
 
 The featured carousel gives the center card 64% of the carousel width on desktop and 84% on mobile. The complete GIF frame fits within its preview, and the selected project's longer details are available below in an expandable panel. The shared carousel and card retain their original behavior outside the featured section.
+
+GIF project previews are displayed at 105% scale as requested, so their outer edges can be cropped slightly.
 
 ## Acceptance criteria for future section work
 

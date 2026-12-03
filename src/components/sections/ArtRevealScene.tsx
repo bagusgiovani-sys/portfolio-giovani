@@ -11,15 +11,17 @@ const styles = [
   { id: 'retro', name: 'Retro Neo', title: 'BOLD', accent: 'BY DESIGN.', description: 'A graphic editorial direction built from strong type, striking lines and kinetic print-inspired details. Retro Neo turns learning into a bold visual statement.', image: '/assets/moonbyte-reference/retro-neo-grid-wall.png', number: '03' },
 ] as const
 const SIZE = 600
-function randomOther(previous: number) {
-  const choices = styles.map((_, index) => index).filter(index => index !== previous)
+function randomOther(previous: number, unlocked: number[]) {
+  const remaining = styles.map((_, index) => index).filter(index => !unlocked.includes(index))
+  const choices = remaining.length ? remaining : styles.map((_, index) => index).filter(index => index !== previous)
   return choices[Math.floor(Math.random() * choices.length)]
 }
 
-export default function ArtRevealScene() {
+export default function ArtRevealScene({ unlocked, onUnlock }: { unlocked: number[]; onUnlock: (index: number) => void }) {
   const [styleIndex, setStyleIndex] = useState(0)
   const [revealed, setRevealed] = useState(false)
   const [progress, setProgress] = useState(0)
+  const [refreshing, setRefreshing] = useState(false)
   const canvas = useRef<HTMLCanvasElement>(null)
   const drawing = useRef(false)
   const complete = useRef(false)
@@ -61,15 +63,16 @@ export default function ArtRevealScene() {
     const done = () => {
       ctx?.clearRect(0, 0, SIZE, SIZE)
       nextReadyAt.current = performance.now() + 900
-      setProgress(100); setRevealed(true); animationFrame.current = null
+      setProgress(100); setRevealed(true); setRefreshing(false); onUnlock(styleIndex); animationFrame.current = null
     }
     if (!ctx || !motionEnabled || reduceMotion) { done(); return }
+    setRefreshing(true)
     const cells = Array.from({ length: 400 }, (_, i) => i)
     for (let i = cells.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [cells[i], cells[j]] = [cells[j], cells[i]] }
     let cleared = 0
     const start = performance.now()
     const tick = (now: number) => {
-      const fraction = Math.min(1, (now - start) / 700)
+      const fraction = Math.min(1, (now - start) / 900)
       const count = Math.floor(fraction * cells.length)
       ctx.globalCompositeOperation = 'destination-out'
       ctx.fillStyle = '#000'
@@ -81,7 +84,14 @@ export default function ArtRevealScene() {
   }
   function nextRound() {
     complete.current = false; lastPoint.current = null; lastMeasure.current = 0
-    setStyleIndex(previous => randomOther(previous)); setProgress(0); setRevealed(false); cover()
+    setStyleIndex(previous => randomOther(previous, unlocked)); setProgress(0); setRevealed(false); cover()
+  }
+  function chooseStyle(index: number) {
+    if (animationFrame.current !== null) { cancelAnimationFrame(animationFrame.current); animationFrame.current = null }
+    drawing.current = false; complete.current = true; lastPoint.current = null
+    canvas.current?.getContext('2d')?.clearRect(0, 0, SIZE, SIZE)
+    nextReadyAt.current = performance.now() + 900
+    setStyleIndex(index); setProgress(100); setRevealed(true); setRefreshing(false)
   }
   function scratch(event: React.PointerEvent<HTMLCanvasElement>) {
     const element = canvas.current
@@ -106,20 +116,22 @@ export default function ArtRevealScene() {
     <div className="scene-copy art-reveal-copy"><small>01 / THE ART STYLE ARCHIVE</small>
       <h1>{revealed ? style.title : 'SCRATCH'}<br /><em>{revealed ? style.accent : 'TO DISCOVER.'}</em></h1>
       <p>{revealed ? style.description : 'I am developing art styles that feel unique, personal, and made to stand out—100% anti-AI slop. Scratch the mystery card to discover one of my MoonByte directions.'}</p>
+      {unlocked.length > 0 && <div className="art-unlocked" role="group" aria-label="Unlocked art styles"><span>UNLOCKED STYLES</span><div>{styles.map((item, index) => unlocked.includes(index) && <button key={item.id} type="button" aria-pressed={revealed && styleIndex === index} onClick={() => chooseStyle(index)}>{item.number} / {item.name}</button>)}</div></div>}
       <div className="art-copy-meta"><span>ART STYLE / {revealed ? style.name.toUpperCase() : 'MYSTERY'}</span><b>{revealed ? 'REVEALED' : `${progress}% REVEALED`}</b></div>
     </div>
     <div className="art-reveal-column">
       <div className={`art-scratch-card art-${style.id} ${revealed ? 'is-revealed' : ''}`}>
         <div className="art-reveal-art" aria-hidden="true"><img src={style.image} alt="" />
-          {style.id === 'moony' && <><div className="art-moony-paint" /><span className="art-moony-star art-star-one">✦</span><span className="art-moony-star art-star-two">✳</span></>}
-          {style.id === 'cyber' && <><div className="art-cyber-orbit"><i /><i /></div><div className="art-cyber-crosshair">+</div></>}
-          {style.id === 'retro' && <><div className="art-retro-rail">MOONBYTE / BUILD / CREATE / GROW /</div><div className="art-retro-disc">IDEA / BUILD / IMPACT</div><div className="art-retro-stripe" /></>}
+          {style.id === 'moony' && <><div className="art-moony-paint" /><span className="art-moony-star art-star-one">✦</span><span className="art-moony-star art-star-two">✳</span><div className="art-moony-card art-moony-card-one"><span>✦</span><strong>BIG IDEAS</strong><small>START HERE</small></div><div className="art-moony-card art-moony-card-two"><span>✳</span><strong>CREATE</strong><small>YOUR WORLD</small></div></>}
+          {style.id === 'cyber' && <><div className="art-cyber-orbit"><i /><i /></div><div className="art-cyber-crosshair">+</div><span className="art-cyber-particle" /></>}
+          {style.id === 'retro' && <><div className="art-retro-rail"><div>{[0, 1].map(copy => <span key={copy}>MOONBYTE / BUILD / CREATE / GROW / MOONBYTE / BUILD / CREATE / GROW / </span>)}</div></div><div className="art-retro-disc">IDEA / BUILD / IMPACT</div><div className="art-retro-stripe"><div>{[0, 1].map(copy => <span key={copy}>DESIGN / CREATE / BUILD / GROW / DESIGN / CREATE / BUILD / GROW / </span>)}</div></div></>}
           <div className="art-reveal-label"><span>MOONBYTE / ART STYLE {style.number}</span><strong>{style.name}</strong><small>HERO / INTRO DIRECTION</small></div>
         </div>
         <canvas ref={canvas} width={SIZE} height={SIZE} className="art-scratch-canvas" aria-label={revealed ? `${style.name} revealed. Swipe or scratch to discover another style.` : 'Scratch across the card to reveal an art style.'} onPointerDown={event => { event.stopPropagation(); event.preventDefault(); if (complete.current) { if (!revealed || performance.now() < nextReadyAt.current) return; nextRound() }; drawing.current = true; event.currentTarget.setPointerCapture(event.pointerId); scratch(event) }} onPointerMove={event => { event.stopPropagation(); if (drawing.current) { event.preventDefault(); scratch(event) } }} onPointerUp={event => { event.stopPropagation(); if (drawing.current) { lastMeasure.current = 0; scratch(event) }; drawing.current = false; lastPoint.current = null; if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId) }} onPointerCancel={() => { drawing.current = false; lastPoint.current = null }} onTouchStart={event => event.stopPropagation()} onTouchEnd={event => event.stopPropagation()} />
+        {refreshing && <div className="art-pixel-refresh" aria-hidden="true">{Array.from({ length: 64 }, (_, index) => <i key={index} style={{ '--pixel-delay': (index * 7) % 12 } as React.CSSProperties} />)}</div>}
         {revealed && <div className="art-reveal-next" aria-live="polite"><Sparkles size={17} aria-hidden="true" /><span><strong>STYLE UNLOCKED</strong><small>Swipe or scratch again to discover another art style.</small></span><ArrowRight size={18} aria-hidden="true" /></div>}
       </div>
-      <div className="art-reveal-controls"><span>{revealed ? 'REVEAL COMPLETE' : `SCRATCH ${progress}% / 75%`}</span><button type="button" onClick={revealed ? nextRound : finish}>{revealed ? 'Try another style' : 'Reveal without scratching'} <ArrowRight size={15} aria-hidden="true" /></button></div>
+      <div className="art-reveal-controls"><span>{revealed ? 'REVEAL COMPLETE' : refreshing ? 'REFRESHING...' : `SCRATCH ${progress}% / 75%`}</span><button type="button" disabled={refreshing} onClick={revealed ? nextRound : finish}>{revealed ? 'Try another style' : 'Reveal without scratching'} <ArrowRight size={15} aria-hidden="true" /></button></div>
       <p className="art-reveal-hint">{motionEnabled ? 'Click and hold or swipe to scratch.' : 'Scratch or use the reveal button.'}</p>
     </div>
   </section>

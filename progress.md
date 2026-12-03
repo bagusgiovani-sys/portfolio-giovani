@@ -2,6 +2,71 @@
 
 ## Session: 2026-12-04 — Intro and deployment report
 
+- User asked for VanGio to sound more like him: analytical, punchy and kind, with a little sarcasm if provoked. Updated the assistant instructions and greeting while keeping its identity and fact-grounding clear. User requested a commit.
+- Production build and targeted lint pass for the personality update. Live Gemini personality and visual changes remain for user review; Kolonial Koffie's role, dates and duties are still pending.
+
+- Current request: stop the hero cards' automatic grey cycling, use grey on hover, close the chat and show selected card copy when a card is clicked, and lengthen the bubble pointer toward the hero.
+- Implemented the hover/focus color, card-triggered chat closure and copy change, and longer speech pointer. Production build passes; targeted lint has one existing image warning. User will review the layout and interaction.
+
+- Current request: add Kolonial Koffie to career history, animate the career description dropping from a dotted connector beneath the selected node, and add evidenced technologies and skill-specific pixel icons to the toolkit. Asked for Kolonial Koffie role, dates and duties; no details were found in this checkout.
+- Added Kolonial Koffie as a career node with explicitly pending role, dates and description rather than inventing them. Both career layouts handle its missing logo. Awaiting the user's details for the final copy.
+- Added 11 skills supported by portfolio project, FAQ and career records, with distinct pixel illustrations for all 20 skills. Career nodes now connect to a dropping chapter with a dotted line. Production build and targeted lint pass; user will review visuals.
+
+- User reports the skill and Approach pixel transitions are still absent and asks for clearer Approach copy about solving problems through a product. The previous CSS explicitly hid the skill effect and disabled the page turn under system reduced motion despite the portfolio motion context being on; that setting may explain the report but has not been confirmed on the user's device. Adding a visible page-turn pixel effect and aligning these transitions with enabled portfolio motion.
+- Added a full-spread pixel refresh on Approach page changes, restored the skill refresh when portfolio motion is on even under system reduced motion, and rewrote the Approach introduction around solving real problems through products. Production build and targeted lint pass; user visual confirmation is outstanding.
+
+- User changed the hero chat direction: on desktop as well as mobile, opening Let’s Talk should replace the hero title and description with the chatbot window. The waiting state should animate three squares to communicate that a reply is loading.
+- Implemented the chat in the hero copy area on desktop and mobile, with a three-square waiting animation and reduced-motion fallback. Production build and targeted lint pass; user will review the layout and animation visually.
+
+- User requested tutorial order be Dynamic Portal first, then the repositioned art-style picker, and reported unreadable unselected picker text. Updated tutorial steps, portal state and moving-target tracking, and fixed option contrast; user will review the visual result.
+- Production build and targeted lint pass for the tutorial, chat, and API updates. Tutorial tracking now follows the portal's opening animation and selects a visible target; actual visual placement and live Gemini identity remain to be reviewed.
+
+- User requested a smaller, higher open chat bubble and renamed the assistant VanGio. Updated the greeting, visible labels, and Gemini system instruction so the assistant identifies as VanGio created by Gio.
+- Production build and targeted lint pass for the VanGio changes. User will review the position and size; live Gemini behavior has not been retested for the new instruction.
+
+- User reports the selected-skill pixel refresh is still not visible. They want the Approach book's left page to display chapter-specific animated pixel art and more chapters, including problem identification, converting client needs into features, performance and safety, and a final unique visual direction.
+- User also wants the art-style picker beside the last portal tab, with a slide-down dropdown instead of a fade.
+- User requested another small desktop adjustment to move the Let’s Talk bubble right and up; updated its anchor.
+- Updated the skill window to restart a full pixel-cover reveal for every selection, expanded the book to seven chapters with animated pixel artwork for each, and placed the art-style picker directly after the last portal tab with a sliding menu. Production build and targeted lint pass; user will review visuals. Reduced-motion settings disable the decorative skill and book animations.
+
+- Updated the shared MoonByte project preview to the newly supplied vibe-selector GIF; retained the earlier GIF as a separate asset.
+
+- Current request: play a pixel transition each time the selected skill loads, and turn Approach into an animated flipping book with cartoon-like stepped frames.
+- Additional request: scale all GIF previews in the project windows to 105%, with slight edge cropping.
+- User asked about the GSAP pixel cursor trail. The prior trail used CSS and small low-contrast pixels; installed GSAP and switched the decorative trail to larger, high-contrast stepped pixels while retaining reduced-motion behavior.
+- Implemented the skill-window pixel refresh, stepped page-turn book with accessible chapter controls, and 105% GIF preview scale. Production build and targeted lint pass (one existing image warning). npm's install audit reports 17 dependency advisories, including 2 critical; not investigated in this change. Visual review is pending with the user.
+
+- Current request: add a case-insensitive `expeliarmus` command box to the expanded Dynamic Portal, unlocking a selector that changes the actual hero portrait. Create another portrait with a cooler expression and less shiny, more cel-shaded skin; preserve existing images.
+- Additional archive feedback: Cyber Viber needs a smaller circle and moving square particle; Retro Neo's preview is too zoomed in and its tickers still appear stationary.
+- Added the command and persistent portrait selector, plus a separate cool cel-shaded image. Reduced Cyber Viber's orbit and added its drifting square; adjusted Retro Neo image scale and fixed the ticker track's writing mode. Production build and targeted lint pass (existing image warnings); user will review visuals and interaction.
+
+- Current request: make the 75% scratch completion visibly refresh into the full image using pixels, and add buttons under the description to revisit unlocked styles. Unlocks will stay available across scene navigation during this page session; reduced motion will complete immediately.
+- Additional archive feedback: move Cyber Viber's circle left and down; enlarge Retro Neo's hero preview and animate its tickers; add floating cards to Moony-logy.
+- Implemented full-card pixel refresh, session-scoped unlocked style buttons, and all three preview refinements. Production build passes and targeted lint has two existing image warnings. Visual and interaction review remains with the user.
+
+- User refined the portrait: keep a black-and-white retro kemeja with a high collar, and make the hair wavy rather than curly. Generating a separate version and keeping earlier assets.
+- Generated the separate kemeja portrait and switched the hero to it. The production build passed after the swipe and positioning changes; the user will visually review the final image and layout.
+
+- Current request: create and use another black-shirt hero portrait with a relaxed pose, face angled toward the laptop and eyes toward the camera; hide the hero's extra caption on mobile and disable up/down scene navigation.
+- Created and selected a separate relaxed portrait, reinforced the mobile caption hiding, removed vertical scene-swipe navigation, and moved the desktop chat bubble right and up after user feedback. Original portrait assets remain intact; user will review the visuals.
+
+- Created a separate black-shirt version of the Retro Neo hero portrait with the built-in image generation tool and switched the hero to it; the original portrait remains intact. User will review it in the site.
+
+- Desktop hero feedback: move the chat bubble left of the head between the portrait and title, and keep the top of the head visible in the chat close-up. Shifted the desktop anchor left and used a top-anchored close-up with headroom. The user will review the positioning and crop visually.
+
+- Mobile hero feedback: hide the caption beneath the description and move the portrait, floating cards, and chat button down together. User also reports MoonByte still shows the old project preview; investigating the served project data and GIF.
+- Applied the mobile spacing adjustment. The local server's JavaScript points MoonByte to the supplied GIF and the served file matches the local GIF byte for byte (840 frames, approximately 14 MB); visual playback and the user's viewing location remain unconfirmed. The changes are uncommitted and therefore not yet deployed.
+
+- Current request: shrink and move hero chat beside the head at ear level; extend it to the left with Dynamic Portal-style animation, and restrict the pixel refresh to the hero image area.
+- Implemented a smaller, portrait-anchored chat with portal easing and a portrait-contained pixel wipe. Production build passes and targeted lint has one existing image warning; the user will assess positioning and animation visually.
+
+- Replaced MoonByte's featured project preview image with the GIF supplied by the user. The original GIF is approximately 14 MB; visual review is left to the user.
+
+- Current request: add a Retro Neo cursor with pixel trails and add TCS Coffee with a coming-soon GIF placeholder. GSAP was considered; use the existing stack and a small pointer effect because this does not need a new animation dependency. Project details and link remain unspecified.
+- Implemented pixel cursor assets, a bounded decorative mouse trail with reduced-motion support, and TCS Coffee in shared project data with coming-soon media in both art styles. Targeted lint has no errors (one existing image warning); user will review the visuals. Project details, link, and GIF are still needed.
+
+- User reported the portrait close-up centered on the chest, the expanded chat covered floating cards, and the hero ticker appeared above the circle. Adjusted the close-up to crop from the image's top, anchored desktop chat expansion leftward from the original bubble and slightly down, and placed the ticker behind the hero artwork. Production build passes; the user will review the visual result.
+- User reported the “Let's talk” control was not above the hero's head and did not read as a speech bubble. Repositioned it above the desktop portrait with a visible downward pointer; retained the requested left-of-portrait mobile placement and added a pointer toward the portrait.
 - User identified the removed motion toggle as a possible cause of the stopped animation. Removing that control had also changed the portfolio motion context from its previous default-on behavior to the device reduced-motion setting. Restored the context's prior default-on behavior without restoring the toggle. Some components and CSS still respect the device's reduced-motion preference independently; user-side verification remains needed.
 - User reports site motion still appears stopped and requests a responsive hero chat redesign: black “Let's talk” bubble on desktop; on mobile a button left of the portrait, three cards in a right-side column, and a pixel transition that replaces the hero copy with chat and shows a close-up of the same portrait. On desktop the bubble expands and the portrait becomes a close-up. Implemented locally; production build and TypeScript pass, and changed-component lint reports one existing image warning. The user will review the visual result. Motion investigation remains open: the code intentionally disables motion if the device requests reduced motion, and we asked whether that setting is enabled on the affected device; do not assume the answer or claim the report is fixed.
 - User clarified that the existing hero speech bubble itself should expand and change state for chat rather than opening a separate panel. Reworked the bubble to expand in place, display messages, accept input, and show an animated waiting state; respects reduced motion.

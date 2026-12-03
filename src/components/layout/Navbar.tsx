@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, Mail } from 'lucide-react'
 import { navLinks } from '@/lib/data'
 import { ThemePicker, usePortfolioTheme } from '@/components/layout/PortfolioTheme'
+import PortraitCommand from './PortraitCommand'
 
 export default function Navbar() {
   const theme = usePortfolioTheme()
@@ -61,9 +62,9 @@ export default function Navbar() {
       { label: 'Feedback', href: '#feedback' }, { label: 'FAQ', href: '#faq' }, { label: 'Contact', href: '#contact' },
     ]
     return <header ref={islandRef} className={`retro-island ${isOpen ? 'island-open' : ''}`} onPointerEnter={event => { if (event.pointerType === 'mouse') setIsOpen(true) }} onPointerLeave={event => { if (event.pointerType === 'mouse' && !tourOpen) setIsOpen(false) }} onBlur={event => { if (!tourOpen && !event.currentTarget.contains(event.relatedTarget as Node | null)) setIsOpen(false) }}>
-      <div className="island-side island-left" aria-hidden={!isOpen}><span className="island-brand">GIO<span>.</span></span><nav aria-label="Portfolio scenes">{islandLinks.slice(0, 4).map(link => <button tabIndex={isOpen ? 0 : -1} key={link.href} type="button" onClick={() => handleNavClick(link.href)}>{link.label}</button>)}</nav></div>
+      <div className="island-side island-left" aria-hidden={!isOpen}><PortraitCommand open={isOpen} /><span className="island-brand">GIO<span>.</span></span><nav aria-label="Portfolio scenes">{islandLinks.slice(0, 4).map(link => <button tabIndex={isOpen ? 0 : -1} key={link.href} type="button" onClick={() => handleNavClick(link.href)}>{link.label}</button>)}</nav></div>
       <button type="button" data-tutorial="dynamic-portal" className="island-trigger" onClick={() => setIsOpen(value => !value)} aria-expanded={isOpen} aria-label={isOpen ? 'Close navigation' : 'Open navigation'}><span className="island-dpad" aria-hidden="true"><i>&#9650;</i><i>&#9664;</i><i>&#9654;</i><i>&#9660;</i></span></button>
-      <div className="island-side island-right" aria-hidden={!isOpen}><nav aria-label="More portfolio scenes">{islandLinks.slice(4).map(link => <button tabIndex={isOpen ? 0 : -1} key={link.href} type="button" onClick={() => handleNavClick(link.href)}>{link.label}</button>)}</nav><ThemePicker /></div>
+      <div className="island-side island-right" aria-hidden={!isOpen}><nav aria-label="More portfolio scenes">{islandLinks.slice(4).map(link => <button tabIndex={isOpen ? 0 : -1} key={link.href} type="button" onClick={() => handleNavClick(link.href)}>{link.label}</button>)}<ThemePicker /></nav></div>
     </header>
   }
 

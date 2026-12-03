@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from 'react'
 
 const STORAGE_KEY = 'giovani-tutorial-complete'
 const steps = [
-  { target: 'art-style', title: 'Choose your art style', description: 'Open the Dynamic Portal to find the art-style picker and switch between Original and Retro Neo.' },
   { target: 'dynamic-portal', title: 'Meet the Dynamic Portal', description: 'Tap this portal, or hover over it on desktop, to jump between sections.' },
+  { target: 'art-style', title: 'Choose your art style', description: 'Find the art-style picker beside the last tab in the expanded Dynamic Portal to switch between Original and Retro Neo.' },
 ]
 
 type Rect = { top: number; left: number; width: number; height: number }
@@ -27,17 +27,21 @@ export default function FirstVisitTutorial({ delay = 600 }: { delay?: number }) 
 
   useEffect(() => {
     if (step === null) return
-    window.dispatchEvent(new CustomEvent('portfolio-tour-open', { detail: step === 0 }))
+    window.dispatchEvent(new CustomEvent('portfolio-tour-open', { detail: steps[step].target === 'art-style' }))
     const previousFocus = document.activeElement as HTMLElement | null
     const update = () => {
-      const element = document.querySelector<HTMLElement>(`[data-tutorial="${steps[step].target}"]`)
+      const element = Array.from(document.querySelectorAll<HTMLElement>(`[data-tutorial="${steps[step].target}"]`)).find(candidate => { const rect = candidate.getBoundingClientRect(); return rect.width > 0 && rect.height > 0 && getComputedStyle(candidate).visibility !== 'hidden' })
       const rect = element?.getBoundingClientRect()
       const cardRect = cardRef.current?.getBoundingClientRect()
-      if (rect) setTarget({ top: rect.top, left: rect.left, width: rect.width, height: rect.height })
+      if (rect && rect.width && rect.height) setTarget({ top: rect.top, left: rect.left, width: rect.width, height: rect.height })
+      else setTarget(null)
       if (cardRect) setCard({ top: cardRect.top, left: cardRect.left, width: cardRect.width, height: cardRect.height })
     }
     update()
-    const frame = requestAnimationFrame(() => { update(); nextRef.current?.focus() })
+    let frame = 0
+    const start = performance.now()
+    const track = () => { update(); if (performance.now() - start < 550) frame = requestAnimationFrame(track) }
+    frame = requestAnimationFrame(() => { track(); nextRef.current?.focus() })
     const settle = window.setTimeout(update, 450)
     window.addEventListener('resize', update)
     window.addEventListener('scroll', update, true)
@@ -74,7 +78,7 @@ export default function FirstVisitTutorial({ delay = 600 }: { delay?: number }) 
         <line x1={card.left + card.width / 2} y1={card.top} x2={target.left + target.width / 2} y2={target.top + target.height} />
         <circle cx={target.left + target.width / 2} cy={target.top + target.height} r="4" />
       </svg>}
-      <div ref={cardRef} role="dialog" aria-modal="true" aria-labelledby="tutorial-title" aria-describedby="tutorial-description" className={`tutorial-card tutorial-card-${step}`}>
+      <div ref={cardRef} role="dialog" aria-modal="true" aria-labelledby="tutorial-title" aria-describedby="tutorial-description" className={`tutorial-card tutorial-card-${step}`} style={target ? { top: Math.min(Math.max(100, target.top + target.height + 36), Math.max(16, window.innerHeight - (card?.height ?? 220) - 16)), left: '50%', right: 'auto', bottom: 'auto', transform: 'translateX(-50%)' } : undefined}>
         <span className="tutorial-count">A QUICK TOUR · {step + 1} / {steps.length}</span>
         <h2 id="tutorial-title">{current.title}</h2>
         <p id="tutorial-description">{current.description}</p>

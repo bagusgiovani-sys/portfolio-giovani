@@ -2,18 +2,16 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
-import { motion, useReducedMotion } from 'framer-motion'
 
 type Message = { role: 'user' | 'assistant'; text: string }
 
 export default function PortfolioChat({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   const [input, setInput] = useState('')
   const [busy, setBusy] = useState(false)
-  const [messages, setMessages] = useState<Message[]>([{ role: 'assistant', text: 'Hey! I’m Gio. Ask me about my work, skills, or projects.' }])
+  const [messages, setMessages] = useState<Message[]>([{ role: 'assistant', text: 'Hey, I’m VanGio, Gio’s AI assistant. Ask me about his work, projects, or skills. I’ll keep it simple.' }])
   const messagesRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const greetingRef = useRef<HTMLButtonElement>(null)
-  const reduceMotion = useReducedMotion()
   useEffect(() => {
     const element = messagesRef.current
     if (element) element.scrollTop = element.scrollHeight
@@ -44,12 +42,12 @@ export default function PortfolioChat({ open, onOpenChange }: { open: boolean; o
   }
 
   return <div className="portfolio-chat" onTouchStart={event => event.stopPropagation()} onTouchEnd={event => event.stopPropagation()} onKeyDown={event => { if (event.key === 'Escape' && open) { event.stopPropagation(); closeChat() } }}>
-    <motion.div layout={!reduceMotion} transition={{ duration: reduceMotion ? 0 : 0.25, ease: 'easeOut' }} className={`portfolio-chat-bubble ${open ? 'is-chatting' : ''}`}>
-      {!open ? <button ref={greetingRef} type="button" className="portfolio-chat-greeting" aria-expanded={false} onClick={() => onOpenChange(true)}><span>LET’S TALK</span><span aria-hidden="true">↗</span></button> : <section id="portfolio-chat-content" aria-label="Chat with Gio">
-        <div className="portfolio-chat-bubble-header"><span>GIO / AI ASSISTANT</span><button type="button" aria-label="Close chat" onClick={closeChat}><X size={17} /></button></div>
-        <div ref={messagesRef} className="portfolio-chat-conversation" aria-live="polite" aria-busy={busy}>{messages.map((message, index) => <p key={index} className={`chat-line chat-line-${message.role}`}><strong>{message.role === 'user' ? 'YOU' : 'GIO'}</strong>{message.text}</p>)}{busy && <p className="chat-line chat-line-assistant chat-thinking"><strong>GIO</strong><span>Thinking<span className="chat-dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></span><span className="sr-only">, waiting for a response</span></p>}</div>
+    <div className={`portfolio-chat-bubble ${open ? 'is-chatting' : ''}`}>
+      {!open ? <button ref={greetingRef} type="button" className="portfolio-chat-greeting" aria-expanded={false} onClick={() => onOpenChange(true)}><span>LET’S TALK</span><span aria-hidden="true">↗</span></button> : <section id="portfolio-chat-content" aria-label="Chat with VanGio">
+        <div className="portfolio-chat-bubble-header"><span>VANGIO / AI ASSISTANT</span><button type="button" aria-label="Close chat" onClick={closeChat}><X size={17} /></button></div>
+        <div ref={messagesRef} className="portfolio-chat-conversation" aria-live="polite" aria-busy={busy}>{messages.map((message, index) => <p key={index} className={`chat-line chat-line-${message.role}`}><strong>{message.role === 'user' ? 'YOU' : 'VANGIO'}</strong>{message.text}</p>)}{busy && <p className="chat-line chat-line-assistant chat-thinking"><strong>VANGIO</strong><span>Thinking <span className="chat-dots" aria-hidden="true"><i /><i /><i /></span></span><span className="sr-only">, waiting for a response</span></p>}</div>
         <form onSubmit={send} className="portfolio-chat-composer"><label className="sr-only" htmlFor="portfolio-chat-input">Your message</label><input ref={inputRef} id="portfolio-chat-input" value={input} onChange={event => setInput(event.target.value)} maxLength={1000} placeholder="Ask me anything…" /><button type="submit" disabled={busy || !input.trim()} aria-label="Send message">↗</button></form>
       </section>}
-    </motion.div>
+    </div>
   </div>
 }

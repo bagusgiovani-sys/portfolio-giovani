@@ -34,13 +34,13 @@ export default function ExperienceSection() {
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 className={`flex flex-col ${index < items.length - 1 ? 'pb-16' : ''}`}
               >
-                <Image
+                {exp.logo && <Image
                   src={exp.logo}
                   alt={`${exp.company} logo`}
                   width={exp.logoSize.width}
                   height={exp.logoSize.height}
                   className="object-contain object-left mb-2"
-                />
+                />}
                 <h3 className="text-base font-semibold text-foreground">{exp.company}</h3>
                 <p className="text-xs text-muted-foreground mb-1">{exp.about}</p>
                 <p className="text-sm font-bold text-muted-foreground">{exp.period}</p>
@@ -73,13 +73,13 @@ export default function ExperienceSection() {
                   <div className="flex-1">
                     {/* Mobile: logo + company + period */}
                     <div className="md:hidden mb-3">
-                      <Image
+                      {exp.logo && <Image
                         src={exp.logo}
                         alt={`${exp.company} logo`}
                         width={exp.logoSize.width}
                         height={exp.logoSize.height}
                         className="object-contain object-left mb-2"
-                      />
+                      />}
                       <h3 className="text-base font-semibold text-foreground">{exp.company}</h3>
                       <p className="text-xs text-muted-foreground mb-1">{exp.about}</p>
                       <p className="text-sm text-muted-foreground">{exp.period}</p>
