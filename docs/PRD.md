@@ -46,7 +46,9 @@ The archive previews include floating cards for Moony-logy, a smaller Cyber Vibe
 
 The skill detail window plays an obvious pixel refresh whenever a skill is selected. Each Approach page turn uses a pixel refresh and stepped page animation, with pixel art on the left matching each chapter on the right. Its chapters cover problem identification, client and user needs, translating needs into features, planning, building, performance and safety, and a final distinctive visual direction. When portfolio motion is explicitly enabled, these requested transitions run even when the operating system requests reduced motion; turning portfolio motion off disables them.
 
-Expand the toolkit using technologies supported by the portfolio's existing project and experience records, with a concept-specific pixel icon for each selected skill. The career map includes Kolonial Koffie with role and dates marked pending until confirmed, and reveals its selected description below a dotted connector from the selected node.
+Expand the toolkit using technologies supported by the portfolio's existing project and experience records, with a concept-specific pixel icon for each selected skill. The career map includes Kolonial Koffie using details from Gio's CV, and reveals its selected description below a dotted connector from the selected node with a quick, smooth drop.
+
+The career map also includes Gio's Institut Teknologi Bandung degree and exchanges at NYUST (Taiwan) and UPM (Malaysia). Describe ITB as a leading Indonesian university: numerical ranks vary by ranking and year.
 
 The user wants each section to feel interactive and unique, in the context of the art-style experience. The user clarified that the scratch interaction is for the art-style archive, described as technically the “send section.” The exact meaning of “send section” and the interaction details need clarification. The rest of the earlier brainstorming could not be recovered from the checked-in notes or section code; do not treat a new interpretation as an agreed design.
 

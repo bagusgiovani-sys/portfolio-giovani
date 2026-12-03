@@ -218,3 +218,8 @@ html[data-portfolio-motion=on] .journey-connector:before{animation:journey-conne
 .retro-hero-inner .portfolio-chat-bubble::after,.retro-chat-open .portfolio-chat-bubble::after{right:-30px;width:31px;height:20px;clip-path:polygon(0 0,100% 50%,0 100%)}
 @media(max-width:767px){.retro-hero-inner .portfolio-chat-bubble:not(.is-chatting)::after{right:-30px;width:31px}}
 @media(prefers-reduced-motion:reduce){.retro-float-fill{transition:none}}
+
+/* Keep timeline changes responsive without a stepped clip-path repaint. */
+@keyframes journey-fast-drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+html[data-portfolio-motion=on] .journey-connector:before{animation:journey-connect .16s ease-out both}html[data-portfolio-motion=on] .journey-connector i{animation:journey-dot .18s linear both}html[data-portfolio-motion=on] .journey-chapter{animation:journey-fast-drop .2s ease-out both}
+.journey-route button small{text-align:center;overflow-wrap:anywhere}.journey-chapter h2{overflow-wrap:anywhere}

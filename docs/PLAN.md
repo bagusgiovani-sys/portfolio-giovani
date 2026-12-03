@@ -6,7 +6,7 @@ The full Retro Neo design was recovered from `D:/Exoduseus/Skopos/portfolio-giov
 
 ## Current objective
 
-Use existing project and career records to expand the Retro toolkit, add a pixel icon for each skill, and make career descriptions drop from the selected node with an animated dotted connector. The Kolonial Koffie node is present with placeholders; replace them with verified details when provided.
+Use existing project and career records to expand the Retro toolkit, add a pixel icon for each skill, and make career descriptions drop from the selected node with an animated dotted connector. Populate Kolonial Koffie using Gio's CV and refine the drop for responsiveness.
 
 Fix the requested skill and Approach pixel transitions, including when portfolio motion is enabled on a device with reduced-motion settings; revise the introduction to explain Gio's approach to solving problems through products, and verify the implementation.
 

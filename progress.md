@@ -2,6 +2,10 @@
 
 ## Session: 2026-12-04 — Intro and deployment report
 
+- User reported the career node animation felt slow and directed us to his CV under Documents/Gio. The latest ATS Final CV lists founder and operations lead at Kolonial Kofie, Dec 2020–Feb 2024 in Cirebon, managing operations, supply chain and retail strategy, with lessons informing TCS Coffee. User calls it Kolonial Koffie; retained that spelling. Older CVs differ on the start year. Replaced the placeholder using the latest CV and made the career animation shorter and smoother.
+- User also requested an ITB graduation node with exchanges at NYUST and UPM. Added the degree and exchanges from the CV. Described ITB as a leading Indonesian university: QS World University Rankings 2027 places it fourth among Indonesian universities, so an unqualified current top-three claim would be misleading.
+- Production build and targeted lint pass for the career updates; user will review timeline animation visually. Follow-up commit requested.
+
 - User asked for VanGio to sound more like him: analytical, punchy and kind, with a little sarcasm if provoked. Updated the assistant instructions and greeting while keeping its identity and fact-grounding clear. User requested a commit.
 - Production build and targeted lint pass for the personality update. Live Gemini personality and visual changes remain for user review; Kolonial Koffie's role, dates and duties are still pending.
 
