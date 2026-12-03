@@ -1,5 +1,9 @@
 # Portfolio interaction plan
 
+## Recovery priority
+
+The full Retro Neo design was recovered locally from `D:/Exoduseus/Skopos/portfolio-giovani-push` at `68cc457`; the previous push used an older checkout. Verify the recovered design visually, then reconcile the user's recent requests with the actual Retro Neo components. In particular, the previously created tutorial and chatbot are not currently wired into the restored design. Do not assume the earlier checklist describes completed behavior on Retro Neo.
+
 ## Current objective
 
 Develop a distinctive interactive experience for each section, informed by the existing art-style direction. The earlier section-by-section brainstorm is not present in the checked-in documentation; its specifics remain open.

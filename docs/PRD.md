@@ -10,6 +10,8 @@ The home page contains Hero, About, Skills, Why Me, Projects, Experience, Testim
 
 ## Interaction direction
 
+**Recovery correction:** the full Retro Neo design was located in the separate local `portfolio-giovani-push` checkout and restored into this workspace. Earlier statements below that the scratch scene or Dynamic Portal could not be found described the wrong checkout and are superseded. Changes made to the older layout must be reconciled with the restored design; presence of code alone does not mean a request is integrated into Retro Neo. The restored theme supports Original and Retro Neo, while the archive showcases MoonByte art styles.
+
 The user wants ticker treatments to vary by section, including circular text, tilted vertical text, and flying word stripes instead of repeating horizontal strips. In the hero, the ticker should be a horizontal layer below the circular portrait frame. The chatbot should open from the speech bubble by Giovani's head and answer in his voice, including “My name is Bagus Gio, you can call me Gio.” The exact mapping of the other ticker treatments to sections is not yet agreed.
 
 ### Portfolio chatbot

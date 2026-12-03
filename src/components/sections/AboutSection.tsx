@@ -3,8 +3,9 @@
 import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { Mail, Star } from "lucide-react";
-import { aboutData } from "@/lib/data";
+import { Mail, Star, Github, Instagram, Linkedin, ArrowUpRight } from "lucide-react";
+import { aboutData, contactData } from "@/lib/data";
+import { usePortfolioTheme } from "@/components/layout/PortfolioTheme";
 
 const LENS_SIZE = 140;
 const ZOOM = 2.2;
@@ -281,10 +282,12 @@ function DraggableTicker({
 }
 
 export default function AboutSection() {
+  const theme = usePortfolioTheme();
   const { techIcons, whyChooseMeBadges, projectPreviews, stats, bio } =
     aboutData;
   const [mouse, setMouse] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
+  const [mapSize, setMapSize] = useState({ width: 600, height: 550 });
   const mapRef = useRef<HTMLDivElement>(null);
 
   const row1Items = [...whyChooseMeBadges.row1, ...whyChooseMeBadges.row1];
@@ -295,6 +298,7 @@ export default function AboutSection() {
     const rect = mapRef.current?.getBoundingClientRect();
     if (!rect) return;
     setMouse({ x: clientX - rect.left, y: clientY - rect.top });
+    setMapSize(previous => previous.width === rect.width && previous.height === rect.height ? previous : { width: rect.width, height: rect.height });
   };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) =>
@@ -313,8 +317,8 @@ export default function AboutSection() {
   };
   const handleTouchEnd = () => setIsHovering(false);
 
-  const W = mapRef.current?.offsetWidth ?? 600;
-  const H = mapRef.current?.offsetHeight ?? 550;
+  const W = mapSize.width;
+  const H = mapSize.height;
 
   return (
     <section
@@ -338,6 +342,7 @@ export default function AboutSection() {
             </span>{" "}
             <span className="text-sm lg:text-2xl text-muted-foreground leading-relaxed">
               {bio.body}
+              {theme === "retro" && <span className="block mt-4 font-semibold">I am developing my own art styles: unique, personal, made to stand out, and 100% anti-AI slop.</span>}
             </span>
           </p>
         </motion.div>
@@ -529,7 +534,12 @@ export default function AboutSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Profile Card */}
-          <motion.div
+          {theme === "retro" ? <motion.div className="retro-social-card" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+            <div className="retro-social-top"><span>CONTACT / 03</span><span>ONLINE PROFILES</span></div>
+            <div className="retro-social-main"><span className="retro-social-label">FIND ME ELSEWHERE</span><h3>LET&apos;S<br />CONNECT<span>.</span></h3><p>Follow the work, see what I am building, or get in touch.</p>
+              <div className="retro-social-links">{[{ name: "LinkedIn", icon: Linkedin, url: contactData.socials.linkedin }, { name: "Instagram", icon: Instagram, url: contactData.socials.instagram }, { name: "GitHub", icon: Github, url: contactData.socials.github }].map(({name, icon: Icon, url}, i) => <a key={name} href={url} target="_blank" rel="noopener noreferrer"><span><Icon size={20} aria-hidden="true" /> <b>0{i + 1} / {name}</b></span><ArrowUpRight size={18} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>)}</div>
+            </div><div className="retro-social-stripe" aria-hidden="true" />
+          </motion.div> : <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
@@ -572,7 +582,7 @@ export default function AboutSection() {
                 Hire Me
               </button>
             </motion.div>
-          </motion.div>
+          </motion.div>}
 
           {/* Map Card */}
           <motion.div

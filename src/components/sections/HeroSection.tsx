@@ -6,9 +6,11 @@ import Image from 'next/image'
 import { Star, Check } from 'lucide-react'
 import { heroData } from '@/lib/data'
 import { GlassCard } from '@/components/ui/card'
-import PortfolioChat from '@/components/layout/PortfolioChat'
+import { usePortfolioTheme } from '@/components/layout/PortfolioTheme'
+import RetroHero from './RetroHero'
 
 export default function HeroSection() {
+  const theme = usePortfolioTheme()
   const [isLg, setIsLg] = useState(false)
   const [imageError, setImageError] = useState(false)
 
@@ -27,6 +29,8 @@ export default function HeroSection() {
       if (resizeTimer.current) clearTimeout(resizeTimer.current)
     }
   }, [])
+
+  if (theme === 'retro') return <RetroHero />
 
   return (
     <section
@@ -71,7 +75,6 @@ export default function HeroSection() {
             />
           </div>
         )}
-        <PortfolioChat />
 
         {/* Rating card */}
         <motion.div
@@ -187,6 +190,11 @@ export default function HeroSection() {
       {/* Ticker */}
       <div
         className="relative z-39"
+        style={{
+          transform: 'rotate(-1.5deg) translateZ(0)',
+          transformOrigin: 'center',
+          willChange: 'transform',
+        }}
       >
         <div className="bg-(--color-brand-four) overflow-hidden py-3 md:py-4 shadow-lg">
           <div className="flex gap-8 animate-ticker-mobile md:animate-ticker-pc whitespace-nowrap">

@@ -1,4 +1,5 @@
 import SplashGate from '@/components/layout/SplashGate'
+import ThemeContent from '@/components/layout/ThemeContent'
 import HeroSection from '@/components/sections/HeroSection'
 import AboutSection from '@/components/sections/AboutSection'
 import SkillSection from '@/components/sections/SkillSection'
@@ -12,7 +13,7 @@ import ContactSection from '@/components/sections/ContactSection'
 export default function Home() {
   return (
     <SplashGate>
-      <HeroSection />
+      <ThemeContent><HeroSection />
       <AboutSection />
       <SkillSection />
       <WhyMeSection />
@@ -20,7 +21,7 @@ export default function Home() {
       <ExperienceSection />
       <TestimonialsSection />
       <FAQSection />
-      <ContactSection />
+      <ContactSection /></ThemeContent>
     </SplashGate>
   )
 }

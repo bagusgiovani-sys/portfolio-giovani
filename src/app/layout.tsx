@@ -3,8 +3,8 @@ import { Poppins } from 'next/font/google'
 import './globals.css'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
-import ArtStyleProvider from '@/components/layout/ArtStyleProvider'
-import './art-styles.css'
+import PortfolioTheme from '@/components/layout/PortfolioTheme'
+import './retro-neo.css'
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -42,11 +42,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={poppins.variable}>
       <body>
-        <ArtStyleProvider>
-          <Navbar />
-          <main>{children}</main>
-          <Footer />
-        </ArtStyleProvider>
+        <PortfolioTheme><Navbar />
+        <main>{children}</main>
+        <Footer /></PortfolioTheme>
       </body>
     </html>
   )

@@ -1,11 +1,8 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import ProjectCarouselCard from '@/components/ui/ProjectCarouselCard'
 import FeaturedProjects from '@/components/sections/FeaturedProjects'
 import { projectsData } from '@/lib/data'
-import { ProjectCardSkeleton } from '@/components/ui/Skeleton'
-import CardCarousel from '@/components/ui/CardCarousel'
 
 // ─── Featured ─────────────────────────────────────────────────────────────────
 
@@ -38,23 +35,6 @@ export default function ProjectSection() {
 
         <FeaturedProjects />
 
-        {/* Other Projects */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="text-center text-sm font-semibold text-muted-foreground uppercase tracking-widest mb-8"
-        >
-          Other Projects
-        </motion.p>
-
-        <CardCarousel
-          items={projectsData.items}
-          skeleton={<ProjectCardSkeleton />}
-          renderCard={(item, slotProps) => (
-            <ProjectCarouselCard item={item} {...slotProps} />
-          )}
-        />
 
       </div>
     </section>

@@ -14,6 +14,19 @@ export interface FeaturedProject {
 
 export const featuredProjects: FeaturedProject[] = [
   {
+    id: 'moonbyte',
+    title: 'MoonByte Academy',
+    link: 'https://moon-byte.com/',
+    category: 'Education & creative technology',
+    image: '/assets/moonbyte/hero-classic-branded.png',
+    badges: ['Next.js', 'TypeScript', 'Framer Motion', 'Responsive Design'],
+    summary: 'An expressive education website with three distinct art styles and animated interactions.',
+    background: 'MoonByte Academy presents technology education through a playful, accessible web experience.',
+    problem: 'An education brand needs to explain its programs clearly while making the experience feel inviting and memorable across devices.',
+    features: ['Three art directions with their own visual language and animated introductions.', 'Responsive program discovery and detailed course information.', 'Animated illustrations, floating elements and interactive transitions.'],
+    status: 'Website project. Explore the preview above.',
+  },
+  {
     id: 'kodenexus',
     image: '/assets/KodeNexus.gif',
     link: 'https://kode-nexus.vercel.app/',
