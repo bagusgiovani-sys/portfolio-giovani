@@ -4,6 +4,7 @@ import './globals.css'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import PortfolioTheme from '@/components/layout/PortfolioTheme'
+import './art-styles.css'
 import './retro-neo.css'
 
 const poppins = Poppins({

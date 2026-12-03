@@ -4,13 +4,13 @@ import { useEffect, useRef, useState } from 'react'
 
 const STORAGE_KEY = 'giovani-tutorial-complete'
 const steps = [
-  { target: 'art-style', title: 'Choose your art style', description: 'Use this button to explore the portfolio in different art styles.' },
-  { target: 'dynamic-portal', title: 'Meet the Dynamic Portal', description: 'Use the navigation at the top to jump between sections. On smaller screens, open the menu to find the links.' },
+  { target: 'art-style', title: 'Choose your art style', description: 'Open the Dynamic Portal to find the art-style picker and switch between Original and Retro Neo.' },
+  { target: 'dynamic-portal', title: 'Meet the Dynamic Portal', description: 'Tap this portal, or hover over it on desktop, to jump between sections.' },
 ]
 
 type Rect = { top: number; left: number; width: number; height: number }
 
-export default function FirstVisitTutorial() {
+export default function FirstVisitTutorial({ delay = 600 }: { delay?: number }) {
   const [step, setStep] = useState<number | null>(null)
   const [target, setTarget] = useState<Rect | null>(null)
   const [card, setCard] = useState<Rect | null>(null)
@@ -21,12 +21,13 @@ export default function FirstVisitTutorial() {
     const timer = window.setTimeout(() => {
       try { if (localStorage.getItem(STORAGE_KEY) === 'yes') return } catch {}
       setStep(0)
-    }, 600)
+    }, delay)
     return () => window.clearTimeout(timer)
-  }, [])
+  }, [delay])
 
   useEffect(() => {
     if (step === null) return
+    window.dispatchEvent(new CustomEvent('portfolio-tour-open', { detail: step === 0 }))
     const previousFocus = document.activeElement as HTMLElement | null
     const update = () => {
       const element = document.querySelector<HTMLElement>(`[data-tutorial="${steps[step].target}"]`)
@@ -37,10 +38,12 @@ export default function FirstVisitTutorial() {
     }
     update()
     const frame = requestAnimationFrame(() => { update(); nextRef.current?.focus() })
+    const settle = window.setTimeout(update, 450)
     window.addEventListener('resize', update)
     window.addEventListener('scroll', update, true)
     return () => {
       cancelAnimationFrame(frame)
+      window.clearTimeout(settle)
       window.removeEventListener('resize', update)
       window.removeEventListener('scroll', update, true)
       previousFocus?.focus()
@@ -49,6 +52,7 @@ export default function FirstVisitTutorial() {
 
   const finish = () => {
     try { localStorage.setItem(STORAGE_KEY, 'yes') } catch {}
+    window.dispatchEvent(new CustomEvent('portfolio-tour-open', { detail: false }))
     setStep(null)
   }
 
@@ -67,8 +71,8 @@ export default function FirstVisitTutorial() {
       {!target && <div className="tutorial-backdrop" />}
       {target && <div aria-hidden="true" className="tutorial-highlight" style={{ top: target.top - 5, left: target.left - 5, width: target.width + 10, height: target.height + 10 }} />}
       {target && card && <svg className="tutorial-connector" aria-hidden="true">
-        <line x1={card.left + card.width / 2} y1={step === 0 ? card.top + card.height : card.top} x2={target.left + target.width / 2} y2={step === 0 ? target.top : target.top + target.height} />
-        <circle cx={target.left + target.width / 2} cy={step === 0 ? target.top : target.top + target.height} r="4" />
+        <line x1={card.left + card.width / 2} y1={card.top} x2={target.left + target.width / 2} y2={target.top + target.height} />
+        <circle cx={target.left + target.width / 2} cy={target.top + target.height} r="4" />
       </svg>}
       <div ref={cardRef} role="dialog" aria-modal="true" aria-labelledby="tutorial-title" aria-describedby="tutorial-description" className={`tutorial-card tutorial-card-${step}`}>
         <span className="tutorial-count">A QUICK TOUR · {step + 1} / {steps.length}</span>

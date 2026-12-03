@@ -2,7 +2,7 @@
 
 ## Recovery priority
 
-The full Retro Neo design was recovered locally from `D:/Exoduseus/Skopos/portfolio-giovani-push` at `68cc457`; the previous push used an older checkout. Verify the recovered design visually, then reconcile the user's recent requests with the actual Retro Neo components. In particular, the previously created tutorial and chatbot are not currently wired into the restored design. Do not assume the earlier checklist describes completed behavior on Retro Neo.
+The full Retro Neo design was recovered from `D:/Exoduseus/Skopos/portfolio-giovani-push` at `68cc457`. The tutorial and chatbot have been connected to the restored design; scratch completion, mobile layout, project player, ticker variations, and default theme changes are implemented. The production build and live Gemini response pass. The user will perform visual checks and provide feedback.
 
 ## Current objective
 

@@ -11,14 +11,20 @@ export default function Navbar() {
   const theme = usePortfolioTheme()
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [tourOpen, setTourOpen] = useState(false)
   const islandRef = useRef<HTMLElement>(null)
   useEffect(() => {
-    if (!isOpen || theme !== 'retro') return
+    const openTour = (event: Event) => { if (theme === 'retro') { const open = (event as CustomEvent<boolean>).detail; setTourOpen(open); setIsOpen(open) } }
+    window.addEventListener('portfolio-tour-open', openTour)
+    return () => window.removeEventListener('portfolio-tour-open', openTour)
+  }, [theme])
+  useEffect(() => {
+    if (!isOpen || theme !== 'retro' || tourOpen) return
     const outside = (event: PointerEvent) => { if (!islandRef.current?.contains(event.target as Node)) setIsOpen(false) }
     const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') setIsOpen(false) }
     document.addEventListener('pointerdown', outside); window.addEventListener('keydown', escape)
     return () => { document.removeEventListener('pointerdown', outside); window.removeEventListener('keydown', escape) }
-  }, [isOpen, theme])
+  }, [isOpen, theme, tourOpen])
 
   // Add background when scrolled past hero
   useEffect(() => {
@@ -54,9 +60,9 @@ export default function Navbar() {
       { label: 'Approach', href: '#why' }, { label: 'Projects', href: '#projects' }, { label: 'Experience', href: '#experience' },
       { label: 'Feedback', href: '#feedback' }, { label: 'FAQ', href: '#faq' }, { label: 'Contact', href: '#contact' },
     ]
-    return <header ref={islandRef} className={`retro-island ${isOpen ? 'island-open' : ''}`} onPointerEnter={event => { if (event.pointerType === 'mouse') setIsOpen(true) }} onPointerLeave={event => { if (event.pointerType === 'mouse') setIsOpen(false) }} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsOpen(false) }}>
+    return <header ref={islandRef} className={`retro-island ${isOpen ? 'island-open' : ''}`} onPointerEnter={event => { if (event.pointerType === 'mouse') setIsOpen(true) }} onPointerLeave={event => { if (event.pointerType === 'mouse' && !tourOpen) setIsOpen(false) }} onBlur={event => { if (!tourOpen && !event.currentTarget.contains(event.relatedTarget as Node | null)) setIsOpen(false) }}>
       <div className="island-side island-left" aria-hidden={!isOpen}><span className="island-brand">GIO<span>.</span></span><nav aria-label="Portfolio scenes">{islandLinks.slice(0, 4).map(link => <button tabIndex={isOpen ? 0 : -1} key={link.href} type="button" onClick={() => handleNavClick(link.href)}>{link.label}</button>)}</nav></div>
-      <button type="button" className="island-trigger" onClick={() => setIsOpen(value => !value)} aria-expanded={isOpen} aria-label={isOpen ? 'Close navigation' : 'Open navigation'}><span className="island-dpad" aria-hidden="true"><i>&#9650;</i><i>&#9664;</i><i>&#9654;</i><i>&#9660;</i></span></button>
+      <button type="button" data-tutorial="dynamic-portal" className="island-trigger" onClick={() => setIsOpen(value => !value)} aria-expanded={isOpen} aria-label={isOpen ? 'Close navigation' : 'Open navigation'}><span className="island-dpad" aria-hidden="true"><i>&#9650;</i><i>&#9664;</i><i>&#9654;</i><i>&#9660;</i></span></button>
       <div className="island-side island-right" aria-hidden={!isOpen}><nav aria-label="More portfolio scenes">{islandLinks.slice(4).map(link => <button tabIndex={isOpen ? 0 : -1} key={link.href} type="button" onClick={() => handleNavClick(link.href)}>{link.label}</button>)}</nav><ThemePicker /></div>
     </header>
   }
@@ -64,6 +70,7 @@ export default function Navbar() {
   return (
     <>
       <header
+        data-tutorial="dynamic-portal"
         className={`fixed top-0 left-0 right-0 z-99 transition-all duration-300 ${bgClass}`}
       >
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">

@@ -52,7 +52,7 @@ export default function RetroExperience() {
       {index === 7 && <TerminalScene />}
       {index === 8 && <MissionScene />}
     </div>{motionEnabled && wipe > 0 && <div className={`pixel-reveal ${axis === 'vertical' ? (direction > 0 ? 'pixel-reveal-up' : 'pixel-reveal-down') : (direction > 0 ? 'pixel-reveal-next' : 'pixel-reveal-prev')}`} key={wipe} aria-hidden="true">{Array.from({length: 6}, (_, i) => <i key={i} style={{ '--row': i } as React.CSSProperties} />)}</div>}</div>
-    {index !== 0 && <div className={`scene-marquee ticker-${scenes[index].id}`} aria-hidden="true"><div>{[0, 1, 2, 3].map(copy => <span key={copy}>{tickerWords[index]} {tickerWords[index]} </span>)}</div></div>}
+    {index !== 0 && (index === 1 || index === 6 ? <div className={`scene-orbit-ticker orbit-${scenes[index].id}`} aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="scene-orbit-path" d="M 60,60 m -45,0 a 45,45 0 1,1 90,0 a 45,45 0 1,1 -90,0" /></defs><text><textPath href="#scene-orbit-path">{tickerWords[index]} {tickerWords[index]}</textPath></text></svg><span>✦</span></div> : <div className={`scene-marquee ticker-${scenes[index].id} ${index === 2 || index === 5 ? 'ticker-vertical' : 'ticker-stripes'}`} aria-hidden="true"><div>{[0, 1, 2, 3].map(copy => <span key={copy}>{tickerWords[index]} {tickerWords[index]} </span>)}</div></div>)}
 
   </div>
 }

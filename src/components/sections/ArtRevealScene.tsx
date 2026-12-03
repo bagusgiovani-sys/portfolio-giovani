@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowRight, Sparkles } from 'lucide-react'
 import { usePortfolioMotion } from '@/components/layout/PortfolioTheme'
+import { useReducedMotion } from 'framer-motion'
 
 const styles = [
   { id: 'moony', name: 'Moony-logy', title: 'PLAYFUL', accent: 'BY NATURE.', description: 'A bright, imaginative world of painterly color, playful windows and energetic movement. Moony-logy gives MoonByte its warm, creative personality.', image: '/assets/moonbyte-reference/hero-classic-branded.png', number: '01' },
@@ -25,7 +26,9 @@ export default function ArtRevealScene() {
   const lastPoint = useRef<{ x: number; y: number } | null>(null)
   const lastMeasure = useRef(0)
   const nextReadyAt = useRef(0)
+  const animationFrame = useRef<number | null>(null)
   const motionEnabled = usePortfolioMotion()
+  const reduceMotion = useReducedMotion()
   const style = styles[styleIndex]
 
   const cover = useCallback(() => {
@@ -49,12 +52,32 @@ export default function ArtRevealScene() {
     const frame = requestAnimationFrame(() => { setStyleIndex(Math.floor(Math.random() * styles.length)); cover() })
     return () => cancelAnimationFrame(frame)
   }, [cover])
+  useEffect(() => () => { if (animationFrame.current !== null) cancelAnimationFrame(animationFrame.current) }, [])
 
   function finish() {
     if (complete.current) return
-    complete.current = true; drawing.current = false; nextReadyAt.current = performance.now() + 900
-    canvas.current?.getContext('2d')?.clearRect(0, 0, SIZE, SIZE)
-    setProgress(100); setRevealed(true)
+    complete.current = true; drawing.current = false
+    const ctx = canvas.current?.getContext('2d')
+    const done = () => {
+      ctx?.clearRect(0, 0, SIZE, SIZE)
+      nextReadyAt.current = performance.now() + 900
+      setProgress(100); setRevealed(true); animationFrame.current = null
+    }
+    if (!ctx || !motionEnabled || reduceMotion) { done(); return }
+    const cells = Array.from({ length: 400 }, (_, i) => i)
+    for (let i = cells.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [cells[i], cells[j]] = [cells[j], cells[i]] }
+    let cleared = 0
+    const start = performance.now()
+    const tick = (now: number) => {
+      const fraction = Math.min(1, (now - start) / 700)
+      const count = Math.floor(fraction * cells.length)
+      ctx.globalCompositeOperation = 'destination-out'
+      ctx.fillStyle = '#000'
+      while (cleared < count) { const cell = cells[cleared++]; ctx.fillRect((cell % 20) * 30, Math.floor(cell / 20) * 30, 30, 30) }
+      if (fraction < 1) animationFrame.current = requestAnimationFrame(tick)
+      else done()
+    }
+    animationFrame.current = requestAnimationFrame(tick)
   }
   function nextRound() {
     complete.current = false; lastPoint.current = null; lastMeasure.current = 0
@@ -93,7 +116,7 @@ export default function ArtRevealScene() {
           {style.id === 'retro' && <><div className="art-retro-rail">MOONBYTE / BUILD / CREATE / GROW /</div><div className="art-retro-disc">IDEA / BUILD / IMPACT</div><div className="art-retro-stripe" /></>}
           <div className="art-reveal-label"><span>MOONBYTE / ART STYLE {style.number}</span><strong>{style.name}</strong><small>HERO / INTRO DIRECTION</small></div>
         </div>
-        <canvas ref={canvas} width={SIZE} height={SIZE} className="art-scratch-canvas" aria-label={revealed ? `${style.name} revealed. Swipe or scratch to discover another style.` : 'Scratch across the card to reveal an art style.'} onPointerDown={event => { event.stopPropagation(); event.preventDefault(); if (complete.current) { if (performance.now() < nextReadyAt.current) return; nextRound() }; drawing.current = true; event.currentTarget.setPointerCapture(event.pointerId); scratch(event) }} onPointerMove={event => { event.stopPropagation(); if (drawing.current) { event.preventDefault(); scratch(event) } }} onPointerUp={event => { event.stopPropagation(); if (drawing.current) { lastMeasure.current = 0; scratch(event) }; drawing.current = false; lastPoint.current = null; if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId) }} onPointerCancel={() => { drawing.current = false; lastPoint.current = null }} onTouchStart={event => event.stopPropagation()} onTouchEnd={event => event.stopPropagation()} />
+        <canvas ref={canvas} width={SIZE} height={SIZE} className="art-scratch-canvas" aria-label={revealed ? `${style.name} revealed. Swipe or scratch to discover another style.` : 'Scratch across the card to reveal an art style.'} onPointerDown={event => { event.stopPropagation(); event.preventDefault(); if (complete.current) { if (!revealed || performance.now() < nextReadyAt.current) return; nextRound() }; drawing.current = true; event.currentTarget.setPointerCapture(event.pointerId); scratch(event) }} onPointerMove={event => { event.stopPropagation(); if (drawing.current) { event.preventDefault(); scratch(event) } }} onPointerUp={event => { event.stopPropagation(); if (drawing.current) { lastMeasure.current = 0; scratch(event) }; drawing.current = false; lastPoint.current = null; if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId) }} onPointerCancel={() => { drawing.current = false; lastPoint.current = null }} onTouchStart={event => event.stopPropagation()} onTouchEnd={event => event.stopPropagation()} />
         {revealed && <div className="art-reveal-next" aria-live="polite"><Sparkles size={17} aria-hidden="true" /><span><strong>STYLE UNLOCKED</strong><small>Swipe or scratch again to discover another art style.</small></span><ArrowRight size={18} aria-hidden="true" /></div>}
       </div>
       <div className="art-reveal-controls"><span>{revealed ? 'REVEAL COMPLETE' : `SCRATCH ${progress}% / 75%`}</span><button type="button" onClick={revealed ? nextRound : finish}>{revealed ? 'Try another style' : 'Reveal without scratching'} <ArrowRight size={15} aria-hidden="true" /></button></div>
