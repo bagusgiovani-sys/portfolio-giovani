@@ -4,16 +4,36 @@ import { useEffect } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { heroData } from "@/lib/data";
+import { useReducedMotion } from "framer-motion";
+import type { ArtStyle } from "./ArtStyleProvider";
 
 interface SplashScreenProps {
   onDone: () => void;
+  style: ArtStyle;
 }
 
-export default function SplashScreen({ onDone }: SplashScreenProps) {
+export default function SplashScreen({ onDone, style }: SplashScreenProps) {
+  const reduced = useReducedMotion();
   useEffect(() => {
-    const timer = setTimeout(onDone, 2800);
+    const timer = setTimeout(onDone, reduced ? 150 : 2800);
     return () => clearTimeout(timer);
-  }, [onDone]);
+  }, [onDone, reduced]);
+
+  if (style !== "original") {
+    const names = { moony: "MOONY-LOGY", cyber: "CYBER VIBER", retro: "RETRO NEO" };
+    return <motion.div className={`art-intro art-intro-${style}`} initial={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : .4 }}>
+      <div className="art-intro-grid" aria-hidden="true" />
+      <div className="art-intro-orbit" aria-hidden="true"><span>IDEA / BUILD / IMPACT</span></div>
+      <div className="art-intro-content">
+        <span className="art-intro-index">{names[style]} / PORTFOLIO EXPERIENCE</span>
+        <motion.div className="art-intro-mark" initial={reduced ? false : { scale: .65, rotate: -12, opacity: 0 }} animate={{ scale: 1, rotate: 0, opacity: 1 }} transition={{ duration: reduced ? 0 : .6 }}>BG<span>.</span></motion.div>
+        <strong>Bagus Giovani<span>.</span></strong>
+        <p>IDEAS INTO REALITY</p>
+        <div className="art-intro-progress"><i /></div>
+      </div>
+      <button type="button" className="art-intro-skip" onClick={onDone}>Skip intro</button>
+    </motion.div>
+  }
 
   return (
     <motion.div
