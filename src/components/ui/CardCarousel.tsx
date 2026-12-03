@@ -18,6 +18,7 @@ interface CardCarouselProps<T> {
   renderCard: (item: T, slotProps: CardSlotProps) => React.ReactNode
   renderDetails?: (item: T) => React.ReactNode
   skeleton: React.ReactNode
+  mediaFocused?: boolean
 }
 
 const slideVariants = {
@@ -37,6 +38,7 @@ export default function CardCarousel<T>({
   renderCard,
   skeleton,
   renderDetails,
+  mediaFocused = false,
 }: CardCarouselProps<T>) {
   const reduceMotion = useReducedMotion()
   const [mounted, setMounted] = useState(false)
@@ -59,9 +61,9 @@ export default function CardCarousel<T>({
   const { handleSwipeStart } = useSwipe({ onSwipeLeft: goNext, onSwipeRight: goPrev })
 
   const slots = [
-    { pos: 'left' as const,   idx: prevIndex,    widthClass: 'w-[28%]' },
-    { pos: 'center' as const, idx: currentIndex, widthClass: 'w-[34%]' },
-    { pos: 'right' as const,  idx: nextIndex,    widthClass: 'w-[28%]' },
+    { pos: 'left' as const,   idx: prevIndex,    widthClass: mediaFocused ? 'w-[15%]' : 'w-[28%]' },
+    { pos: 'center' as const, idx: currentIndex, widthClass: mediaFocused ? 'w-[64%]' : 'w-[34%]' },
+    { pos: 'right' as const,  idx: nextIndex,    widthClass: mediaFocused ? 'w-[15%]' : 'w-[28%]' },
   ]
 
   return (
@@ -72,13 +74,13 @@ export default function CardCarousel<T>({
         onTouchStart={handleSwipeStart}
         onMouseDown={handleSwipeStart}
       >
-        <div className="w-[20%] flex-shrink-0 pointer-events-none select-none">
+        <div className={`${mediaFocused ? 'w-[8%]' : 'w-[20%]'} flex-shrink-0 pointer-events-none select-none`}>
           {mounted
             ? renderCard(items[prevIndex], { position: 'left', itemIndex: 0, isHovered: false, onHover: () => {}, onLeave: () => {} })
             : skeleton}
         </div>
 
-        <div className="w-[60%] flex-shrink-0">
+        <div className={`${mediaFocused ? 'w-[84%]' : 'w-[60%]'} flex-shrink-0`}>
           <AnimatePresence mode="wait" custom={direction}>
             {mounted ? (
               <motion.div
@@ -96,7 +98,7 @@ export default function CardCarousel<T>({
           </AnimatePresence>
         </div>
 
-        <div className="w-[20%] flex-shrink-0 pointer-events-none select-none">
+        <div className={`${mediaFocused ? 'w-[8%]' : 'w-[20%]'} flex-shrink-0 pointer-events-none select-none`}>
           {mounted
             ? renderCard(items[nextIndex], { position: 'right', itemIndex: 0, isHovered: false, onHover: () => {}, onLeave: () => {} })
             : skeleton}

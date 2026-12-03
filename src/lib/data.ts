@@ -352,13 +352,13 @@ export const faqData = {
       id: 'faq-1',
       question: "What's your approach to front-end development?",
       answer:
-        'I focus on clean, maintainable code and prioritize user experience. My approach involves close collaboration with designers to ensure exact implementation and seamless interactions across all devices.',
+        'I focus on clean, maintainable code and thoughtful user experiences. I can collaborate closely with designers or create my own visual direction, then bring it to life with responsive, polished interactions.',
     },
     {
       id: 'faq-2',
-      question: 'Do you work with design files like Figma?',
+      question: 'Can you work with Figma designs or create your own?',
       answer:
-        'Yes — I work directly from Figma files and translate them pixel-perfectly into code, including interactions and responsive behavior.',
+        'Both! I collaborate with designers and turn Figma files into pixel-perfect, responsive interfaces. I also create my own art styles and can design the visual direction myself.',
     },
     {
       id: 'faq-3',

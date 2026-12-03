@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { Star, Check } from 'lucide-react'
 import { heroData } from '@/lib/data'
 import { GlassCard } from '@/components/ui/card'
+import PortfolioChat from '@/components/layout/PortfolioChat'
 
 export default function HeroSection() {
   const [isLg, setIsLg] = useState(false)
@@ -70,6 +71,7 @@ export default function HeroSection() {
             />
           </div>
         )}
+        <PortfolioChat />
 
         {/* Rating card */}
         <motion.div
@@ -185,11 +187,6 @@ export default function HeroSection() {
       {/* Ticker */}
       <div
         className="relative z-39"
-        style={{
-          transform: 'rotate(-1.5deg) translateZ(0)',
-          transformOrigin: 'center',
-          willChange: 'transform',
-        }}
       >
         <div className="bg-(--color-brand-four) overflow-hidden py-3 md:py-4 shadow-lg">
           <div className="flex gap-8 animate-ticker-mobile md:animate-ticker-pc whitespace-nowrap">

@@ -4,6 +4,31 @@
 
 Develop a distinctive interactive experience for each section, informed by the existing art-style direction. The earlier section-by-section brainstorm is not present in the checked-in documentation; its specifics remain open.
 
+## Scratch reveal and FAQ
+
+1. Update the FAQ to describe collaboration from Figma and independent art-style design.
+2. Locate the missing scratch archive implementation, then replace the abrupt 75%-to-complete jump with a pixel refresh transition, respecting reduced motion and input methods.
+3. Verify the threshold, completion, reset and accessibility behavior in the actual scratch window.
+
+## First-visit tutorial
+
+1. Identify both controls and their visibility at desktop and mobile sizes. The user confirmed the current top navbar is the Dynamic Portal.
+2. Present two steps after the splash for first-time visitors, with a dimmed backdrop, highlighted controls, and responsive dotted connectors.
+3. Provide keyboard-accessible next, back, and skip/close controls; save completion locally and support unavailable storage and reduced motion.
+4. Verify timing, target placement, interactions, dismissal and repeat visits at mobile and desktop sizes.
+
+## Portfolio chatbot
+
+1. Add a compact, accessible chat UI grounded in portfolio content and a server-only Gemini API route.
+2. Configure the key through a private environment variable; limit input size and handle missing configuration, quota exhaustion and provider errors.
+3. Check UI and API behavior, including missing-key and free-tier quota failures. Provider credentials and quota availability must be supplied by the owner for live AI responses.
+
+## Section ticker direction
+
+1. Make the hero ticker horizontal below the portrait frame.
+2. Develop varied circular, tilted vertical, and flying-stripe ticker treatments across sections, preserving readability and respecting reduced motion.
+3. Verify placement, clipping and performance on mobile and desktop.
+
 ## Steps
 
 1. Clarify the art-style archive's scratch interaction and the “send section” reference, then capture ideas and decisions as they arise in the PRD and progress log.
@@ -14,9 +39,9 @@ Develop a distinctive interactive experience for each section, informed by the e
 
 ## Project highlight direction (brainstorm)
 
-1. Establish whether the desired GIF presentation is a larger in-section preview or a fullscreen viewer and agree on how to present the supporting information.
-2. Design a responsive, media-first layout with compact but readable project information; consider preserving the complete GIF frame instead of the current crop.
-3. Implement the agreed design without unintentionally changing the shared carousel's other uses.
-4. Check project navigation, links, GIF presentation, readable details, responsive layouts, keyboard access, and reduced motion.
+1. Enlarge the in-section GIF preview and preserve its complete frame.
+2. Make supporting information compact and place longer details in an expandable panel.
+3. Scope the layout changes to featured projects while preserving other carousel uses.
+4. Check project navigation, links, GIF presentation, readable details, responsive layouts, keyboard access, and reduced motion; consider a separate fullscreen viewer if requested.
 
-This direction has been recorded but not implemented.
+Steps 1–3 are implemented; see `progress.md` for validation.

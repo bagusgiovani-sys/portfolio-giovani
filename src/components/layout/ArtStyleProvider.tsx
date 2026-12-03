@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import { ChevronDown, Palette, X } from 'lucide-react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 
 export type ArtStyle = 'original' | 'moony' | 'cyber' | 'retro'
 const styles: { id: ArtStyle; name: string; description: string }[] = [
@@ -17,6 +18,7 @@ export default function ArtStyleProvider({ children }: { children: React.ReactNo
   const [style, setStyle] = useState<ArtStyle>('original')
   const [revision, setRevision] = useState(0)
   const [open, setOpen] = useState(false)
+  const reduceMotion = useReducedMotion()
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -51,12 +53,18 @@ export default function ArtStyleProvider({ children }: { children: React.ReactNo
     <StyleContext.Provider value={{ style, revision }}>
       {children}
       <div className="art-switcher">
-        <button type="button" className="art-switcher-trigger" aria-expanded={open} aria-controls="art-style-options" onClick={() => setOpen(value => !value)}>
+        <button type="button" data-tutorial="art-style" className="art-switcher-trigger" aria-expanded={open} aria-controls="art-style-options" onClick={() => setOpen(value => !value)}>
           <Palette size={16} aria-hidden="true" /><span>ART STYLE</span><strong>{current.name}</strong>{open ? <X size={15} /> : <ChevronDown size={15} />}
         </button>
-        {open && <div id="art-style-options" className="art-switcher-options" role="group" aria-label="Choose portfolio art style">
+        <AnimatePresence>
+        {open && <motion.div id="art-style-options" className="art-switcher-options" role="group" aria-label="Choose portfolio art style"
+          initial={{ opacity: 0, y: reduceMotion ? 0 : 10, scale: reduceMotion ? 1 : 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: reduceMotion ? 0 : 8, scale: reduceMotion ? 1 : 0.97 }}
+          transition={{ duration: reduceMotion ? 0 : 0.2, ease: 'easeOut' }}>
           {styles.map(item => <button key={item.id} type="button" className={`art-option art-option-${item.id}`} aria-pressed={style === item.id} onClick={() => select(item.id)}><span className="art-swatch" aria-hidden="true" /><span><strong>{item.name}</strong><small>{item.description}</small></span></button>)}
-        </div>}
+        </motion.div>}
+        </AnimatePresence>
       </div>
     </StyleContext.Provider>
   )

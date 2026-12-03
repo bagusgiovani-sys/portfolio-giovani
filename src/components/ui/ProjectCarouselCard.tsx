@@ -7,7 +7,7 @@ import { ArrowRight } from 'lucide-react'
 import { type Project } from '@/lib/data'
 import { type CardSlotProps } from '@/components/ui/CardCarousel'
 
-export default function ProjectCarouselCard({ item, position, isHovered, onHover, onLeave }: { item: Pick<Project, 'title' | 'category' | 'year' | 'link'> & { image?: string } } & CardSlotProps) {
+export default function ProjectCarouselCard({ item, position, isHovered, onHover, onLeave, mediaFocused = false }: { item: Pick<Project, 'title' | 'category' | 'year' | 'link'> & { image?: string }; mediaFocused?: boolean } & CardSlotProps) {
   const [imageError, setImageError] = useState(false)
   const [imgHovered, setImgHovered] = useState(false)
   const isActive = isHovered || position === 'center'
@@ -38,10 +38,10 @@ export default function ProjectCarouselCard({ item, position, isHovered, onHover
         {item.image && !imageError ? (
           <motion.div
             className="absolute inset-0"
-            animate={{ scale: imgHovered ? 1.15 : 1.1 }}
+            animate={{ scale: mediaFocused ? 1 : imgHovered ? 1.15 : 1.1 }}
             transition={{ duration: 0.4, ease: 'easeOut' }}
           >
-            <Image src={item.image} alt={item.title} fill className="object-cover" onError={() => setImageError(true)} />
+            <Image src={item.image} alt={item.title} fill className={mediaFocused ? 'object-contain bg-black' : 'object-cover'} onError={() => setImageError(true)} />
           </motion.div>
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-muted">
@@ -53,8 +53,8 @@ export default function ProjectCarouselCard({ item, position, isHovered, onHover
           <span className="px-2 py-1 bg-white/90 rounded-full text-[10px] font-medium text-foreground border border-border shadow-sm">{item.year}</span>
         </div>
       </div>
-      <div className="p-4">
-        <h3 className="text-base font-bold text-foreground mb-3 leading-tight">{item.title}</h3>
+      <div className={mediaFocused ? 'flex flex-wrap items-center justify-between gap-2 px-4 py-3' : 'p-4'}>
+        <h3 className={mediaFocused ? 'text-sm font-bold text-foreground leading-tight' : 'text-base font-bold text-foreground mb-3 leading-tight'}>{item.title}</h3>
         {item.link !== '#' ? (
           <a
             href={item.link}

@@ -68,6 +68,9 @@ npm run lint    # ESLint
 | Variable | Description |
 |---|---|
 | `NEXT_PUBLIC_FORMSPREE_URL` | Formspree endpoint for the contact form |
+| `GEMINI_API_KEY` | Server-only Gemini API key for the portfolio chatbot; keep it in `.env.local` and configure it separately in the hosting environment. |
+
+The chatbot uses Gemini 3.5 Flash-Lite and answers from portfolio content. Without a key it displays an unavailable message. Google free-tier access and quotas depend on the account; messages sent to the chatbot are processed by Google. The public endpoint has no application-level rate limiting, so add a suitable shared rate limiter before enabling a paid API account.
 
 ---
 

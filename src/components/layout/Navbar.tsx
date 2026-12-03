@@ -40,6 +40,7 @@ export default function Navbar() {
   return (
     <>
       <header
+        data-tutorial="dynamic-portal"
         className={`fixed top-0 left-0 right-0 z-99 transition-all duration-300 ${bgClass}`}
       >
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">

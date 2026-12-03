@@ -22,10 +22,12 @@ export default function FeaturedProjects() {
     <div className="mb-20">
       <CardCarousel
         items={featuredProjects}
+        mediaFocused
         skeleton={<ProjectCardSkeleton />}
         renderCard={(project, slotProps) => (
           <ProjectCarouselCard
             item={{ ...project, year: '2026', link: project.link ?? '#' }}
+            mediaFocused
             {...slotProps}
           />
         )}
@@ -36,12 +38,12 @@ export default function FeaturedProjects() {
             initial="hidden"
             animate="visible"
             variants={stagger}
-            className="rounded-3xl border border-border bg-brand-four p-6 text-brand-one shadow-xl md:p-8"
+            className="rounded-2xl border border-border bg-brand-four p-4 text-brand-one shadow-xl md:p-5"
           >
             <motion.div variants={reveal} className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-brand-two">Behind the project</p>
-                <h3 className="text-2xl font-bold">{project.title}</h3>
+                <p className="mb-1 text-[10px] font-semibold uppercase tracking-widest text-brand-two">Behind the project</p>
+                <h3 className="text-lg font-bold">{project.title}</h3>
               </div>
               {project.link && (
                 <motion.a
@@ -60,7 +62,9 @@ export default function FeaturedProjects() {
                 <motion.span key={badge} variants={reveal} whileHover={reduceMotion ? undefined : { y: -3 }} className="rounded-full bg-brand-two px-3 py-1.5 text-xs font-medium text-brand-four">{badge}</motion.span>
               ))}
             </motion.div>
-            <div className="mt-6 grid gap-6 border-t border-brand-one/15 pt-6 sm:grid-cols-2">
+            <details className="mt-4 border-t border-brand-one/15 pt-3">
+            <summary className="cursor-pointer text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-one">More project details</summary>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <motion.div variants={reveal}>
                 <h4 className="mb-3 flex items-center gap-2 text-base font-bold"><Lightbulb className="h-5 w-5" aria-hidden="true" />Background &amp; problem</h4>
                 <p className="text-sm leading-relaxed text-brand-two">{project.background}</p>
@@ -82,6 +86,7 @@ export default function FeaturedProjects() {
               <h4 className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider"><Flag className="h-4 w-4" aria-hidden="true" />Project stage</h4>
               <p className="text-xs leading-relaxed text-brand-two">{project.status}</p>
             </motion.div>
+            </details>
           </motion.section>
         )}
       />
