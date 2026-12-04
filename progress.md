@@ -2,6 +2,10 @@
 
 ## Session: 2026-12-04 — Intro and deployment report
 
+- Mobile ticker overlap report: prevented the repeated ticker segments from shrinking so each phrase retains its full width while scrolling. CSS reviewed; visual confirmation is pending.
+
+- Mobile chat: constrained the close-up to its portrait wrapper, made the open chat window slightly smaller, and moved its side pointer toward the bottom. Desktop portrait overflow is retained. CSS reviewed; visual review remains pending.
+
 - Chat close-up: allowed the portrait to extend beyond its crop wrapper and preserved the full image proportions, while keeping the pixel wipe clipped to the portrait area. Visual review remains pending.
 
 - Changed the desktop left/right keyboard hint text to black and raised the open-chat portrait above the hero's decorative layers and floating cards, keeping the chat controls accessible. CSS reviewed; visual review remains pending.
