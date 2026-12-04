@@ -8,7 +8,7 @@ Present Bagus Giovani's work, skills, experience, and contact information in a p
 
 The home page contains Hero, About, Skills, Why Me, Projects, Experience, Testimonials, FAQ, and Contact. Its persistent art-style selector offers Original, Retro Neo, Cosmic Sketch, and Pixelazed. Retro Neo is the default for new visitors, with explicit saved choices retained. The scratch archive showcases MoonByte's Moony-logy, Cyber Viber, and Retro Neo. Content is primarily maintained in `src/lib/data.ts`.
 
-Cosmic Sketch and Pixelazed currently display distinct responsive coming-soon pages. Cosmic Sketch uses a colorful, hand-drawn galaxy and scrapbook styling; Pixelazed uses a pixel-game scene with a dimensional object, reflecting its predominantly 2D pixel-art direction with 3D assets. Each page offers the style picker so visitors can return to the available portfolio styles. Their full experiences remain future work.
+Cosmic Sketch and Pixelazed display distinct responsive coming-soon pages. Cosmic Sketch uses expressive splash art, sketchwork and cel shading. Pixelazed takes its direction from HD-2D games such as Octopath Traveler: 2D pixel-art elements within richly lit dimensional environments with trees and depth. Each page offers the style picker so visitors can return to available styles. Their full experiences remain future work.
 
 ## Interaction direction
 
