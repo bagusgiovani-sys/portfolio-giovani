@@ -2,6 +2,8 @@
 
 ## Session: 2026-12-04 — Intro and deployment report
 
+- Rebuilt the coming-soon pages without the previous boxed, hard-shadow styling. Cosmic Sketch now uses an original illustrated splash-art galaxy; Pixelazed uses an original HD-2D-inspired forest with a pixel traveler and dimensional trees, following the Octopath Traveler reference. Production build and targeted lint pass. Browser preview could not connect, so desktop/mobile visual verification is pending.
+
 - Revamped Cosmic Sketch as a colorful sketchbook galaxy and Pixelazed as a pixel-heavy 2D game scene with a dimensional object. Both retain the coming-soon message and style picker. Production build and targeted lint pass (one existing image warning); visual device review remains pending.
 
 - Scratch refresh investigation: the 75% handler bypassed animation when the operating system requested reduced motion even though portfolio motion was enabled. Aligned it with the portfolio motion setting and made the pixel cover start fully visible before clearing; motion-disabled mode still reveals immediately. TypeScript and targeted lint pass with one existing image warning; device visual confirmation is pending.
