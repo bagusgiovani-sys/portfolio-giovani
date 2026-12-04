@@ -6,6 +6,11 @@ The full Retro Neo design was recovered from `D:/Exoduseus/Skopos/portfolio-giov
 
 ## Current objective
 
+1. Add Cosmic Sketch as a third saved theme, preserving existing theme selection and defaults.
+2. Create a separate galaxy/splash-art character asset and bespoke responsive page with distinct interactive sections and existing portfolio content.
+3. Connect navigation, theme switching, project details, career, FAQ, contact, and VanGio; support reduced motion and keyboard use.
+4. Run build and targeted lint; user will visually review.
+
 Use existing project and career records to expand the Retro toolkit, add a pixel icon for each skill, and make career descriptions drop from the selected node with an animated dotted connector. Populate Kolonial Koffie using Gio's CV and refine the drop for responsiveness.
 
 Fix the requested skill and Approach pixel transitions, including when portfolio motion is enabled on a device with reduced-motion settings; revise the introduction to explain Gio's approach to solving problems through products, and verify the implementation.

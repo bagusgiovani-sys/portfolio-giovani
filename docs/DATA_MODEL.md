@@ -9,3 +9,5 @@ Featured project records live in `src/lib/featured-projects.ts`. Their preview i
 The scratch archive uses an in-memory list of unlocked style indexes during the current page session. It is not persisted as a database or browser preference.
 
 The selected hero portrait is a local browser preference referencing a fixed list of image variants. It does not alter the files or persist to a server.
+
+The portfolio-theme preference supports `original`, `retro`, and `cosmic`; the existing Retro Neo default is retained.

@@ -15,12 +15,12 @@ export default function Navbar() {
   const [tourOpen, setTourOpen] = useState(false)
   const islandRef = useRef<HTMLElement>(null)
   useEffect(() => {
-    const openTour = (event: Event) => { if (theme === 'retro') { const open = (event as CustomEvent<boolean>).detail; setTourOpen(open); setIsOpen(open) } }
+    const openTour = (event: Event) => { if (theme !== 'original') { const open = (event as CustomEvent<boolean>).detail; setTourOpen(open); setIsOpen(open) } }
     window.addEventListener('portfolio-tour-open', openTour)
     return () => window.removeEventListener('portfolio-tour-open', openTour)
   }, [theme])
   useEffect(() => {
-    if (!isOpen || theme !== 'retro' || tourOpen) return
+    if (!isOpen || theme === 'original' || tourOpen) return
     const outside = (event: PointerEvent) => { if (!islandRef.current?.contains(event.target as Node)) setIsOpen(false) }
     const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') setIsOpen(false) }
     document.addEventListener('pointerdown', outside); window.addEventListener('keydown', escape)
@@ -55,17 +55,19 @@ export default function Navbar() {
     ? 'bg-stone-900/90 backdrop-blur-md'
     : 'bg-transparent'
 
-  if (theme === 'retro') {
+  if (theme === 'retro' || theme === 'cosmic') {
     const islandLinks = [
       { label: 'Home', href: '#home' }, { label: 'About', href: '#about' }, { label: 'Skills', href: '#skills' },
       { label: 'Approach', href: '#why' }, { label: 'Projects', href: '#projects' }, { label: 'Experience', href: '#experience' },
       { label: 'Feedback', href: '#feedback' }, { label: 'FAQ', href: '#faq' }, { label: 'Contact', href: '#contact' },
     ]
-    return <header ref={islandRef} className={`retro-island ${isOpen ? 'island-open' : ''}`} onPointerEnter={event => { if (event.pointerType === 'mouse') setIsOpen(true) }} onPointerLeave={event => { if (event.pointerType === 'mouse' && !tourOpen) setIsOpen(false) }} onBlur={event => { if (!tourOpen && !event.currentTarget.contains(event.relatedTarget as Node | null)) setIsOpen(false) }}>
-      <div className="island-side island-left" aria-hidden={!isOpen}><PortraitCommand open={isOpen} /><span className="island-brand">GIO<span>.</span></span><nav aria-label="Portfolio scenes">{islandLinks.slice(0, 4).map(link => <button tabIndex={isOpen ? 0 : -1} key={link.href} type="button" onClick={() => handleNavClick(link.href)}>{link.label}</button>)}</nav></div>
+    return <div className={`portal-wrapper ${isOpen ? 'portal-wrapper-open' : ''}`}>
+    {theme === 'retro' && <div className="scene-key-hints" aria-label="Use the left and right arrow keys to change slides"><span><kbd aria-hidden="true">◀</kbd> LEFT KEY <b>|</b> PREVIOUS SLIDE</span><span>RIGHT KEY <b>|</b> NEXT SLIDE <kbd aria-hidden="true">▶</kbd></span></div>}
+    <header ref={islandRef} className={`retro-island ${isOpen ? 'island-open' : ''}`} onPointerEnter={event => { if (event.pointerType === 'mouse') setIsOpen(true) }} onPointerLeave={event => { if (event.pointerType === 'mouse' && !tourOpen) setIsOpen(false) }} onBlur={event => { if (!tourOpen && !event.currentTarget.contains(event.relatedTarget as Node | null)) setIsOpen(false) }}>
+      <div className="island-side island-left" aria-hidden={!isOpen}><span className="island-brand">GIO<span>.</span></span><nav aria-label="Portfolio scenes">{islandLinks.slice(0, 4).map(link => <button tabIndex={isOpen ? 0 : -1} key={link.href} type="button" onClick={() => handleNavClick(link.href)}>{link.label}</button>)}</nav></div>
       <button type="button" data-tutorial="dynamic-portal" className="island-trigger" onClick={() => setIsOpen(value => !value)} aria-expanded={isOpen} aria-label={isOpen ? 'Close navigation' : 'Open navigation'}><span className="island-dpad" aria-hidden="true"><i>&#9650;</i><i>&#9664;</i><i>&#9654;</i><i>&#9660;</i></span></button>
-      <div className="island-side island-right" aria-hidden={!isOpen}><nav aria-label="More portfolio scenes">{islandLinks.slice(4).map(link => <button tabIndex={isOpen ? 0 : -1} key={link.href} type="button" onClick={() => handleNavClick(link.href)}>{link.label}</button>)}<ThemePicker /></nav></div>
-    </header>
+      <div className="island-side island-right" aria-hidden={!isOpen}><nav aria-label="More portfolio scenes">{islandLinks.slice(4).map(link => <button tabIndex={isOpen ? 0 : -1} key={link.href} type="button" onClick={() => handleNavClick(link.href)}>{link.label}</button>)}</nav><div className="island-tools">{theme === 'retro' && <PortraitCommand open={isOpen} />}<ThemePicker /></div></div>
+    </header></div>
   }
 
   return (

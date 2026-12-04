@@ -6,19 +6,21 @@ Present Bagus Giovani's work, skills, experience, and contact information in a p
 
 ## Current scope
 
-The home page contains Hero, About, Skills, Why Me, Projects, Experience, Testimonials, FAQ, and Contact. It offers a persistent art-style selector: Original and Retro Neo; the scratch archive showcases MoonByte's Moony-logy, Cyber Viber, and Retro Neo. Retro Neo is the default for new visitors, with explicit saved choices retained. Content is primarily maintained in `src/lib/data.ts`.
+The home page contains Hero, About, Skills, Why Me, Projects, Experience, Testimonials, FAQ, and Contact. It offers a persistent art-style selector: Original, Retro Neo, and Cosmic Sketch. Retro Neo is the default for new visitors, with explicit saved choices retained. The scratch archive showcases MoonByte's Moony-logy, Cyber Viber, and Retro Neo. Content is primarily maintained in `src/lib/data.ts`.
+
+Cosmic Sketch is a distinct, colorful galaxy-meets-splash-art sketchbook experience with its own illustrated hero, responsive navigation, and interactive sections. It uses the existing portfolio data and functional project, career, FAQ, contact and chat interactions. New and saved visitors can select it without changing the existing default.
 
 ## Interaction direction
 
 The closed hero chat sits beside the portrait. Opening it replaces the title and description with the conversation window on desktop and mobile; the portrait refresh pixels stay inside the image area. Show an animated three-square thinking indicator while waiting for a reply.
 
-Hero cards turn grey on hover or keyboard focus, rather than cycling automatically. Selecting a card closes the chat if necessary and reveals that card's title and description. The speech-bubble pointer extends toward the portrait.
+Hero cards turn grey on hover or keyboard focus. Selecting a card closes the chat if necessary and reveals that card's title and description for seven seconds; each selection restarts the timer before the default title and description return. On mobile, the description sits below the smaller title, the kicker is hidden, and the closed chat sits beneath the portrait's head with a downward pointer.
 
 On mobile, hide the extra caption beneath the hero description and give the portrait, floating cards, and chat bubble more space below the copy. MoonByte's project preview uses the supplied GIF.
 
 The hero portrait has a relaxed variation, with a black-and-white high-collared retro kemeja, wavy hair, the face angled toward the laptop and eyes toward the viewer. Vertical swipes scroll within a scene rather than changing scenes; horizontal navigation remains available.
 
-The expanded Dynamic Portal includes a small command box to the left of its center. The case-insensitive command `expeliarmus` reveals a hero-portrait selector. Selection updates the actual Retro Neo hero and persists on that browser; existing portraits remain available. The command is a playful easter egg, not authentication. A new variation has a cooler expression and flatter cel-shaded skin.
+The expanded Dynamic Portal places the command box beside the art-style picker, with navigation tabs centered around the trigger. The case-insensitive command `expeliarmus` reveals a hero-portrait selector. Selection updates the actual Retro Neo hero and persists on that browser; existing portraits remain available. The command is a playful easter egg, not authentication. A new variation has a cooler expression and flatter cel-shaded skin.
 
 Place the art-style picker directly after the portal's last navigation tab and animate its menu as a sliding dropdown.
 
@@ -36,7 +38,7 @@ VanGio's personality is thoughtful, strategic, concise and kind, with occasional
 
 ### First-visit tutorial
 
-On a visitor's first visit, show a two-step tutorial after the splash: first explain the Dynamic Portal navigation, then open it and identify the art-style selector beside the last tab. Dim the rest of the page, highlight the relevant control and tutorial window, and connect them with dotted lines. Support desktop and mobile, keyboard navigation, dismissal, reduced motion, and persistence of completion. The user clarified that the current top navbar is the Dynamic Portal.
+Show the tutorial after the splash: first explain the Dynamic Portal, then identify the art-style selector. Retro Neo adds a third step explaining horizontal swipes on mobile and left/right arrow keys on desktop. Dim the page and highlight relevant controls. Record when the tour is shown in browser local storage and show it again on a subsequent visit at least 24 hours later. Support dismissal and keyboard navigation.
 
 On mobile, hide Explore and Let's Talk in the Retro Neo hero, move the portrait higher, layer the floating cards behind it, and place the first four Dynamic Portal links on the same row as its trigger.
 

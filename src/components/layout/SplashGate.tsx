@@ -10,7 +10,7 @@ export default function SplashGate({ children }: { children: React.ReactNode }) 
   const theme = usePortfolioTheme()
   const [showSplash, setShowSplash] = useState(true)
 
-  if (theme === 'retro') return <>{children}<FirstVisitTutorial delay={3300} /></>
+  if (theme === 'retro' || theme === 'cosmic') return <>{children}<FirstVisitTutorial delay={3300} /></>
 
   return (
     <>

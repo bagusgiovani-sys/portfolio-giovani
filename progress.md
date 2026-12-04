@@ -2,6 +2,40 @@
 
 ## Session: 2026-12-04 — Intro and deployment report
 
+- Commit preparation: production build passes. The existing uncommitted Cosmic Sketch page references `/assets/cosmic-sketch/cosmic-gio.png`, which is missing from this workspace; its hero image needs to be supplied before that theme is complete. Local VS Code settings are excluded from the commit.
+
+- Doubled the horizontal hero ticker's scroll speed and gave the three floating-card loading bars distinct animation durations. CSS reviewed; visual review remains pending.
+
+- Increased the horizontal hero ticker weight and speed. Gave the mobile floating-card labels more room and adjusted selected hero headlines so wrapped words do not overlap. Visual review remains pending.
+
+- Dynamic Portal: grouped the command and art-style controls inside the expanded panel and centered the navigation tabs around the trigger. Desktop uses a dedicated controls row; mobile places the controls below the tabs. Targeted Navbar lint passes; visual review remains pending.
+
+- Lightened the hero's horizontal ticker type on desktop and mobile, with a smaller, lighter mobile treatment. CSS reviewed; visual review remains pending.
+
+- Raised the closed mobile Let’s Talk button another 40 pixels; visual review remains pending.
+
+- Moved the closed mobile Let’s Talk button a further 35 pixels up and 15 pixels right; visual review remains pending.
+
+- Raised the closed mobile Let’s Talk button a further 50 pixels; visual review remains pending.
+
+- Mobile follow-up: raised the closed Let’s Talk button beneath the portrait's head, turned its pointer downward, and slightly reduced the description font. Scoped to mobile; visual review remains pending.
+
+- Mobile hero: removed the kicker, reduced and raised the title, returned the description below it, and placed the closed chat below the portrait with an upward pointer. Floating-card selections on both screen sizes now reset to the default copy after seven seconds; another selection restarts the timer. TypeScript passes and targeted lint has one existing image warning; visual review remains pending.
+
+- Mobile hero follow-up: shifted the portrait left, moved the closed chat right and much higher, reduced and raised the three cards, and moved the horizontal ticker up beneath the portrait with the description below it. Scoped the positioning to mobile and retained the open-chat layout. CSS reviewed; visual device review remains pending.
+
+- Tutorial: added a third Retro Neo step for mobile swipes and desktop arrow keys. A local-storage timestamp makes the tour eligible again on a visit 24 hours after it was shown, including for visitors with the old permanent completion flag. Targeted ESLint and TypeScript pass; visual review is pending.
+
+- Correction: the requested first portrait is Original jacket, not Retro kemeja. Made Original jacket the first option and default, and reset the old saved portrait once so existing browsers receive it; subsequent choices still persist. Confirmed the image asset exists and targeted ESLint passes.
+
+- Mobile hero refinement: moved the portrait higher and placed the changing description below it, raised and shifted the closed chat left, and kept the three cards at their existing positions. The open chat retains its copy-area placement. CSS layout and responsive overrides inspected; visual review on mobile remains pending.
+
+- Added desktop keyboard hints outside the Dynamic Portal for the Retro Neo previous and next slides. They hide while the portal is expanded and on touch/smaller screens; the existing arrow-key navigation remains unchanged. Targeted Navbar ESLint passes; visual review is pending.
+
+- Hero portrait default: the first selector option, Retro kemeja, is the default. The initial state now derives from the first option; an explicitly saved portrait remains in effect on that browser. Verified the selection and storage paths by inspection; targeted ESLint did not finish.
+
+- Current request: create a completely new, highly colorful galaxy/splash-art/sketch style. Named the new direction Cosmic Sketch; planning a dedicated responsive experience using shared content, its own illustrated hero, and interactive sections. Existing default and saved theme choices must remain intact.
+
 - User reported the career node animation felt slow and directed us to his CV under Documents/Gio. The latest ATS Final CV lists founder and operations lead at Kolonial Kofie, Dec 2020–Feb 2024 in Cirebon, managing operations, supply chain and retail strategy, with lessons informing TCS Coffee. User calls it Kolonial Koffie; retained that spelling. Older CVs differ on the start year. Replaced the placeholder using the latest CV and made the career animation shorter and smoother.
 - User also requested an ITB graduation node with exchanges at NYUST and UPM. Added the degree and exchanges from the CV. Described ITB as a leading Indonesian university: QS World University Rankings 2027 places it fourth among Indonesian universities, so an unqualified current top-three claim would be misleading.
 - Production build and targeted lint pass for the career updates; user will review timeline animation visually. Follow-up commit requested.

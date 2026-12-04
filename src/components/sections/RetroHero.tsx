@@ -1,5 +1,5 @@
 ﻿'use client'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Check, Code2, Globe2, Workflow } from 'lucide-react'
 import { useHeroPortrait, usePortfolioMotion } from '@/components/layout/PortfolioTheme'
@@ -20,12 +20,21 @@ export default function RetroHero() {
   const [direction, setDirection] = useState(1)
   const [chatOpen, setChatOpen] = useState(false)
   const [chatWipe, setChatWipe] = useState(0)
+  const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  useEffect(() => () => { if (resetTimer.current !== null) clearTimeout(resetTimer.current) }, [])
   const active = selected === null ? null : cards[selected]
   function selectCard(index: number) {
     if (chatOpen) changeChat(false)
     setDirection(selected === null || index >= selected ? 1 : -1)
     setSelected(index)
     setWipe(value => value + 1)
+    if (resetTimer.current !== null) clearTimeout(resetTimer.current)
+    resetTimer.current = setTimeout(() => {
+      setSelected(null)
+      setDirection(-1)
+      setWipe(value => value + 1)
+      resetTimer.current = null
+    }, 7000)
   }
   function changeChat(open: boolean) {
     setChatOpen(open)
@@ -38,7 +47,7 @@ export default function RetroHero() {
       <motion.div className="retro-copy" initial={reduce ? false : { opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .55 }}>
         <div className="retro-copy-content" aria-live="polite">
           <div className="retro-kicker"><span>{active ? active.index : 'BG / 01'}</span> {active ? 'BAGUS GIOVANI / PORTFOLIO' : 'INDEPENDENT PRODUCT ENGINEER'}</div>
-          <h1>{active ? active.headline : 'BAGUS'}<br /><em>{active ? active.emphasis : 'GIOVANI'}</em><span>.</span></h1>
+          <h1 className={active ? 'retro-heading-selected' : undefined}>{active ? active.headline : 'BAGUS'}<br /><em>{active ? active.emphasis : 'GIOVANI'}</em><span>.</span></h1>
           <p>{active ? active.description : 'Product engineering with a point of view. Custom interfaces and digital experiences built with care, clarity, and character.'}</p>
           <div className="retro-actions"><a href="#projects">EXPLORE PROJECTS <ArrowUpRight size={18} /></a></div>
           <div className="retro-coordinate">{active ? active.caption : 'DESIGN / ENGINEERING / AI AGENTS'} <span>CHOOSE A CARD TO EXPLORE</span></div>
