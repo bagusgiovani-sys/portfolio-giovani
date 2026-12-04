@@ -150,6 +150,7 @@ html[data-portfolio-motion=on] .scene-marquee.ticker-vertical>div{animation:scen
 
 /* Keep the whole top of the portrait visible during the chat close-up. */
 .retro-chat-open .retro-portrait-crop img{position:absolute;top:12px;left:0;width:100%;height:calc(100% - 12px);object-fit:cover;object-position:center top;transform:scale(1.65);transform-origin:center top}
+.retro-chat-open .retro-portrait-crop{overflow:visible}.retro-chat-open .retro-portrait-crop img{height:auto;object-fit:contain}.retro-chat-open .hero-chat-wipe{clip-path:inset(0)}
 @media(min-width:768px){.retro-hero-inner>.portfolio-chat,.retro-chat-open .retro-hero-inner>.portfolio-chat{left:60%;right:auto;top:17%;transform:translateX(-100%)}}
 @media(max-width:767px){.retro-hero .retro-coordinate{display:none!important}}
 
