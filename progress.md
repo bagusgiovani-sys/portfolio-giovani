@@ -2,6 +2,8 @@
 
 ## Session: 2026-12-04 — Intro and deployment report
 
+- Updated the MoonByte CV headline to “Product Engineer | Frontend, Custom Design & Applied AI” and made its frontend tech-stack label bold to match the other labels. Visually verified the PDF.
+
 - Restored the mobile hero's label above the title and shifted the portrait, cards, closed chat and ticker down to make room. Visual review remains pending.
 
 - Mobile ticker still showed overlapping words after the earlier adjustment. Reworked each repeated segment as an explicit, non-shrinking flex row with separate spacing for separators and removed the layer promotion; visual verification remains outstanding.
