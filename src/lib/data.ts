@@ -260,7 +260,7 @@ export const experienceData = {
   items: [
     {
       id: 1,
-      company: 'Frontend Engineer',
+      company: 'Product Engineer',
       about: 'Freelance',
       logo: '/assets/icons/CompanyLogo/GioF2.png',
       logoSize: { width: 160, height: 60 },

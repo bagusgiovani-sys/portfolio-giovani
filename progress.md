@@ -2,6 +2,16 @@
 
 ## Session: 2026-12-04 — Intro and deployment report
 
+- Restored the mobile hero's label above the title and shifted the portrait, cards, closed chat and ticker down to make room. Visual review remains pending.
+
+- Mobile ticker still showed overlapping words after the earlier adjustment. Reworked each repeated segment as an explicit, non-shrinking flex row with separate spacing for separators and removed the layer promotion; visual verification remains outstanding.
+
+- Corrected the mobile open-chat pointer to attach to the bottom edge toward the left; the previous change only moved it down the right edge. Visual review is pending.
+
+- Updated the existing MoonByte remote CV in Documents/Gio/CV with “Product Engineer | Frontend Engineering & Custom Design” positioning and a stronger custom-frontend summary. Preserved its project details and one-page layout; visually checked the rendered PDF.
+
+- Updated the current freelance career title to Product Engineer and refreshed the browser, Open Graph, and Twitter metadata to “AI Product Engineer | Front-end Heavy Custom Design.” Aligned current bio and project references; kept the historical role unchanged. Production build and targeted lint pass; third-party link preview caches may take time to refresh after deployment.
+
 - Reduced and raised the desktop hero's circular backdrop to remove excess space below the portrait. Mobile styling is unchanged; visual review remains pending.
 
 - Mobile ticker overlap report: prevented the repeated ticker segments from shrinking so each phrase retains its full width while scrolling. CSS reviewed; visual confirmation is pending.

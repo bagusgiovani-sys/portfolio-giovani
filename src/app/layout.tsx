@@ -18,22 +18,22 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://portfolio-giovani.vercel.app'),
-  title: 'Bagus Giovani — Frontend Developer',
+  title: 'Bagus Giovani — AI Product Engineer | Front-end Heavy Custom Design',
   description:
-    'Portfolio of Bagus Giovani, a Frontend Developer specializing in React, TypeScript, and Next.js.',
+    'AI product engineer building custom digital experiences with a strong focus on frontend design and development.',
   openGraph: {
     type: 'website',
     url: '/',
-    title: 'Bagus Giovani — Frontend Developer',
+    title: 'Bagus Giovani — AI Product Engineer | Front-end Heavy Custom Design',
     description:
-      'Portfolio of Bagus Giovani, a Frontend Developer specializing in React, TypeScript, and Next.js.',
+      'AI product engineer building custom digital experiences with a strong focus on frontend design and development.',
     siteName: 'Bagus Giovani Portfolio',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Bagus Giovani — Frontend Developer',
+    title: 'Bagus Giovani — AI Product Engineer | Front-end Heavy Custom Design',
     description:
-      'Portfolio of Bagus Giovani, a Frontend Developer specializing in React, TypeScript, and Next.js.',
+      'AI product engineer building custom digital experiences with a strong focus on frontend design and development.',
   },
 }
 

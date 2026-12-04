@@ -1,4 +1,4 @@
-# Bagus Giovani — Frontend Engineer
+# Bagus Giovani — AI Product Engineer
 
 > Scalable React/Next.js architecture. Pixel-perfect UI. Production-hardened.
 # needs to be fixed

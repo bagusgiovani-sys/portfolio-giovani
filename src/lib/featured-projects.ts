@@ -51,7 +51,7 @@ export const featuredProjects: FeaturedProject[] = [
     category: 'AI coding agent',
     badges: ['TypeScript', 'Bun', 'OpenTUI', 'SolidJS', 'AI SDK'],
     summary: 'A terminal coding assistant exploring specialized model teams for everyday development.',
-    background: 'VanGio began as a personal tool for a freelance frontend engineer who wanted an affordable AI coding assistant on Windows. Limited laptop hardware made running capable local models difficult, so the project extends OpenCode with cloud-backed model teams.',
+    background: 'VanGio began as a personal tool for a freelance product engineer who wanted an affordable AI coding assistant on Windows. Limited laptop hardware made running capable local models difficult, so the project extends OpenCode with cloud-backed model teams.',
     problem: 'Subscription costs and usage limits can interrupt daily development. A single model may be strong at implementation but weaker at planning or research, and quota failures can force manual provider changes mid-task. VanGio addresses this with specialized planning, coding, and research roles, plus designated backup models designed to retain task context. Full live recovery verification is still in progress.',
     features: [
       'Explore a codebase, plan changes, edit files, and run verification from the terminal.',

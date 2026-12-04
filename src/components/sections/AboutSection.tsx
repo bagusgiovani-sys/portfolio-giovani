@@ -182,7 +182,7 @@ function MapCardScene({
         </p>
         <p className="text-left md:text-center text-[5px] md:text-[8px] pb-4 text-gray-700/80 mt-1">
           cross-timezone patience, and cultural fluency that shaped me into a
-          globally-ready frontend developer.
+          globally-ready product engineer.
         </p>
       </div>
     </>
