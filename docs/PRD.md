@@ -6,9 +6,9 @@ Present Bagus Giovani's work, skills, experience, and contact information in a p
 
 ## Current scope
 
-The home page contains Hero, About, Skills, Why Me, Projects, Experience, Testimonials, FAQ, and Contact. It offers a persistent art-style selector: Original, Retro Neo, and Cosmic Sketch. Retro Neo is the default for new visitors, with explicit saved choices retained. The scratch archive showcases MoonByte's Moony-logy, Cyber Viber, and Retro Neo. Content is primarily maintained in `src/lib/data.ts`.
+The home page contains Hero, About, Skills, Why Me, Projects, Experience, Testimonials, FAQ, and Contact. Its persistent art-style selector offers Original, Retro Neo, Cosmic Sketch, and Pixelazed. Retro Neo is the default for new visitors, with explicit saved choices retained. The scratch archive showcases MoonByte's Moony-logy, Cyber Viber, and Retro Neo. Content is primarily maintained in `src/lib/data.ts`.
 
-Cosmic Sketch is a distinct, colorful galaxy-meets-splash-art sketchbook experience with its own illustrated hero, responsive navigation, and interactive sections. It uses the existing portfolio data and functional project, career, FAQ, contact and chat interactions. New and saved visitors can select it without changing the existing default.
+Cosmic Sketch and Pixelazed (2D / 3D) currently display distinct responsive landing pages saying “Coming soon! Work in progress.” Each offers the style picker so visitors can return to the available portfolio styles. Their full experiences remain future work.
 
 ## Interaction direction
 

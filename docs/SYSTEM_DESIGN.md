@@ -14,7 +14,7 @@ The Retro experience owns the list of unlocked archive styles so it survives nav
 
 The portfolio theme provider shares the selected hero portrait between the Dynamic Portal command and Retro hero. A validated portrait identifier is stored in browser local storage; command unlock state is transient. The client-side command is an easter egg, not a security boundary.
 
-Cosmic Sketch is a third portfolio theme managed by the existing theme provider. It renders a dedicated scrollable experience and navigation while consuming shared portfolio data; its theme choice is stored using the existing browser preference. It has its own artwork and visual styles and uses the existing server-side VanGio endpoint.
+Cosmic Sketch and Pixelazed are managed by the portfolio theme provider and use the existing browser preference. Both currently render static coming-soon pages with a style picker instead of portfolio navigation. The earlier Cosmic experience remains in the codebase for future work but is not rendered.
 
 Skill selection and the Approach book maintain transient section state. Pixel and stepped page-turn effects are decorative, while semantic controls and readable live content remain available without animation.
 

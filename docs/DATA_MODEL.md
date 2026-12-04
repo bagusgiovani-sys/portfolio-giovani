@@ -10,4 +10,4 @@ The scratch archive uses an in-memory list of unlocked style indexes during the 
 
 The selected hero portrait is a local browser preference referencing a fixed list of image variants. It does not alter the files or persist to a server.
 
-The portfolio-theme preference supports `original`, `retro`, and `cosmic`; the existing Retro Neo default is retained.
+The portfolio-theme preference supports `original`, `retro`, `cosmic`, and `pixelazed`; the existing Retro Neo default is retained. Cosmic and Pixelazed currently render static waiting pages and need no additional data storage.

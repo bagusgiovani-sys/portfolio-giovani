@@ -2,6 +2,8 @@
 
 ## Session: 2026-12-04 — Intro and deployment report
 
+- Cosmic Sketch and the new Pixelazed (2D / 3D) style now show distinct coming-soon landing pages with a style picker. Both choices persist in the existing browser preference; the incomplete Cosmic experience remains available in code for future work. Production build, targeted lint and TypeScript pass; visual review remains pending.
+
 - Portal follow-up: desktop now keeps one row with command at the left end and art-style picker at the right; the center D-pad transitions to GIO on both desktop and mobile, with reduced-motion support. Targeted lint and TypeScript pass; visual review remains pending.
 
 - Adjusted the horizontal hero ticker to a 15-second cycle after the 10-second version felt too fast. Visual review remains pending.

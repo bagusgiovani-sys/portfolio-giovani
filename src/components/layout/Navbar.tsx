@@ -55,7 +55,9 @@ export default function Navbar() {
     ? 'bg-stone-900/90 backdrop-blur-md'
     : 'bg-transparent'
 
-  if (theme === 'retro' || theme === 'cosmic') {
+  if (theme === 'cosmic' || theme === 'pixelazed') return <header className="waiting-nav"><span className="waiting-nav-logo">GIO<span>.</span></span><ThemePicker /></header>
+
+  if (theme === 'retro') {
     const islandLinks = [
       { label: 'Home', href: '#home' }, { label: 'About', href: '#about' }, { label: 'Skills', href: '#skills' },
       { label: 'Approach', href: '#why' }, { label: 'Projects', href: '#projects' }, { label: 'Experience', href: '#experience' },

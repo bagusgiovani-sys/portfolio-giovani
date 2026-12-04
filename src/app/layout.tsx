@@ -7,6 +7,7 @@ import PortfolioTheme from '@/components/layout/PortfolioTheme'
 import './art-styles.css'
 import './retro-neo.css'
 import './cosmic-sketch.css'
+import './waiting-styles.css'
 
 const poppins = Poppins({
   subsets: ['latin'],
