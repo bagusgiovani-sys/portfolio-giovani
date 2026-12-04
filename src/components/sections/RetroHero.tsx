@@ -61,6 +61,6 @@ export default function RetroHero() {
         <Icon aria-hidden="true" /><span className="retro-float-text"><small>{index}</small><strong>{label}</strong></span><Check size={17} aria-hidden="true" /><span className="retro-card-accent" aria-hidden="true"><i className="retro-card-strip" /><i className="retro-card-spinner" /></span>
       </button>)}</div>
     </div>
-    <div className="retro-ticker" aria-hidden="true"><div>{Array.from({length: 4}, (_, i) => <span key={i}>CUSTOM DESIGN <b>✦</b> PRODUCT ENGINEER <b>✦</b> AI AGENT ORCHESTRATION <b>✦</b> GLOBAL PROJECTS <b>✦</b> </span>)}</div></div>
+    <div className="retro-ticker" aria-hidden="true"><div className="ticker-desktop">{Array.from({length: 4}, (_, i) => <span key={i}>CUSTOM DESIGN <b>✦</b> PRODUCT ENGINEER <b>✦</b> AI AGENT ORCHESTRATION <b>✦</b> GLOBAL PROJECTS <b>✦</b> </span>)}</div><div className="ticker-mobile">{Array.from({length: 4}, (_, i) => <span key={i}>CUSTOM DESIGN <b>✦</b> PRODUCT ENGINEER <b>✦</b> AI AGENT <b>✦</b> ORCHESTRATOR <b>✦</b> GLOBAL PROJECTS <b>✦</b> </span>)}</div></div>
   </section>
 }

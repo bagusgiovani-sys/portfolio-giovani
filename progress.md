@@ -2,6 +2,14 @@
 
 ## Session: 2026-12-04 — Intro and deployment report
 
+- Clarified Pixelazed's planned direction as 2D pixel art with 3D assets inspired by 2D/3D games. Updated its coming-soon page with a pixel-style game scene and dimensional object; the full experience remains future work. TypeScript and targeted lint pass, with one existing image warning; visual review remains pending.
+
+- Increased the mobile hero title by 2 pixels and enlarged and lowered the portrait, moving the ticker down to accommodate it. Visual review remains pending.
+
+- Mobile hero ticker now displays “AI AGENT” and “ORCHESTRATOR” as separate items, while desktop retains its existing wording. Visual review remains pending.
+
+- Corrected the MoonByte CV's tech-stack line spacing and title-cased its MoonByte project descriptor; visually checked the updated PDF.
+
 - Updated the MoonByte CV headline to “Product Engineer | Frontend, Custom Design & Applied AI” and made its frontend tech-stack label bold to match the other labels. Visually verified the PDF.
 
 - Restored the mobile hero's label above the title and shifted the portrait, cards, closed chat and ticker down to make room. Visual review remains pending.
