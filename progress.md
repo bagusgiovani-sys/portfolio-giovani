@@ -2,6 +2,10 @@
 
 ## Session: 2026-12-04 — Intro and deployment report
 
+- Portal follow-up: desktop now keeps one row with command at the left end and art-style picker at the right; the center D-pad transitions to GIO on both desktop and mobile, with reduced-motion support. Targeted lint and TypeScript pass; visual review remains pending.
+
+- Adjusted the horizontal hero ticker to a 15-second cycle after the 10-second version felt too fast. Visual review remains pending.
+
 - Commit preparation: production build passes. The existing uncommitted Cosmic Sketch page references `/assets/cosmic-sketch/cosmic-gio.png`, which is missing from this workspace; its hero image needs to be supplied before that theme is complete. Local VS Code settings are excluded from the commit.
 
 - Doubled the horizontal hero ticker's scroll speed and gave the three floating-card loading bars distinct animation durations. CSS reviewed; visual review remains pending.
