@@ -2,6 +2,8 @@
 
 ## Session: 2026-12-04 — Intro and deployment report
 
+- Reduced and raised the desktop hero's circular backdrop to remove excess space below the portrait. Mobile styling is unchanged; visual review remains pending.
+
 - Mobile ticker overlap report: prevented the repeated ticker segments from shrinking so each phrase retains its full width while scrolling. CSS reviewed; visual confirmation is pending.
 
 - Mobile chat: constrained the close-up to its portrait wrapper, made the open chat window slightly smaller, and moved its side pointer toward the bottom. Desktop portrait overflow is retained. CSS reviewed; visual review remains pending.

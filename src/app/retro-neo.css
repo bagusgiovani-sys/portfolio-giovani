@@ -13,7 +13,7 @@ html[data-portfolio-theme=retro] main>section:not(#home){position:relative;borde
 @media(max-width:767px){.retro-rail-track span{font-size:12px;line-height:24px}.retro-float{padding-bottom:24px}.retro-intro-rail{left:3%;width:38px}.retro-intro-rail span{font-size:15px;line-height:38px}.retro-intro-disc{width:170px;right:-80px;top:8%;border-width:8px;font-size:12px}.retro-intro-center strong{font-size:clamp(40px,12vw,64px)}}
 @media(prefers-reduced-motion:reduce){.retro-rail-track,.retro-card-strip::after,.retro-card-spinner,.retro-intro-disc,.retro-intro-rail>div,.retro-intro-progress i{animation:none!important}}
 /* Keep the full figure clear of the fixed navigation. */
-@media(min-width:768px){.retro-figure-frame{height:84%}}
+@media(min-width:768px){.retro-figure-frame{height:84%}.retro-orbit{width:80%;top:5%}}
 html[data-portfolio-theme=retro]{--color-primary-100:#f2f3f0;--color-primary-200:#898e8c;--color-primary-300:#424645;--color-primary-400:#1b1d1f;--color-secondary-200:#a7aaa8;--color-secondary-300:#666b69}
 /* The splash follows MoonByte Retro Neo's moving print-panel sequence. */
 .retro-intro-stripe-one{width:150vw;height:30vh;top:20%;left:-20%;background:#b7bab8;animation:gio-stripe-in .5s cubic-bezier(.18,.8,.2,1) .05s both}.retro-intro-stripe-two{width:150vw;height:7vh;top:auto;bottom:20%;left:-20%;background:#1d1f21;animation:gio-stripe-in-right .55s cubic-bezier(.18,.8,.2,1) .2s both}@keyframes gio-stripe-in{from{transform:rotate(-9deg) translateX(-120%)}to{transform:rotate(-9deg) translateX(0)}}@keyframes gio-stripe-in-right{from{transform:rotate(-9deg) translateX(120%)}to{transform:rotate(-9deg) translateX(0)}}
