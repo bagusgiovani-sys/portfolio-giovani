@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowRight, Sparkles } from 'lucide-react'
 import { usePortfolioMotion } from '@/components/layout/PortfolioTheme'
-import { useReducedMotion } from 'framer-motion'
 
 const styles = [
   { id: 'moony', name: 'Moony-logy', title: 'PLAYFUL', accent: 'BY NATURE.', description: 'A bright, imaginative world of painterly color, playful windows and energetic movement. Moony-logy gives MoonByte its warm, creative personality.', image: '/assets/moonbyte-reference/hero-classic-branded.png', number: '01' },
@@ -30,7 +29,6 @@ export default function ArtRevealScene({ unlocked, onUnlock }: { unlocked: numbe
   const nextReadyAt = useRef(0)
   const animationFrame = useRef<number | null>(null)
   const motionEnabled = usePortfolioMotion()
-  const reduceMotion = useReducedMotion()
   const style = styles[styleIndex]
 
   const cover = useCallback(() => {
@@ -65,7 +63,7 @@ export default function ArtRevealScene({ unlocked, onUnlock }: { unlocked: numbe
       nextReadyAt.current = performance.now() + 900
       setProgress(100); setRevealed(true); setRefreshing(false); onUnlock(styleIndex); animationFrame.current = null
     }
-    if (!ctx || !motionEnabled || reduceMotion) { done(); return }
+    if (!ctx || !motionEnabled) { done(); return }
     setRefreshing(true)
     const cells = Array.from({ length: 400 }, (_, i) => i)
     for (let i = cells.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [cells[i], cells[j]] = [cells[j], cells[i]] }

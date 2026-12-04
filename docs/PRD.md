@@ -8,7 +8,7 @@ Present Bagus Giovani's work, skills, experience, and contact information in a p
 
 The home page contains Hero, About, Skills, Why Me, Projects, Experience, Testimonials, FAQ, and Contact. Its persistent art-style selector offers Original, Retro Neo, Cosmic Sketch, and Pixelazed. Retro Neo is the default for new visitors, with explicit saved choices retained. The scratch archive showcases MoonByte's Moony-logy, Cyber Viber, and Retro Neo. Content is primarily maintained in `src/lib/data.ts`.
 
-Cosmic Sketch and Pixelazed currently display distinct responsive landing pages saying “Coming soon! Work in progress.” Pixelazed's direction is predominantly 2D pixel art mixed with 3D assets, inspired by 2D/3D games. Each page offers the style picker so visitors can return to the available portfolio styles. Their full experiences remain future work.
+Cosmic Sketch and Pixelazed currently display distinct responsive coming-soon pages. Cosmic Sketch uses a colorful, hand-drawn galaxy and scrapbook styling; Pixelazed uses a pixel-game scene with a dimensional object, reflecting its predominantly 2D pixel-art direction with 3D assets. Each page offers the style picker so visitors can return to the available portfolio styles. Their full experiences remain future work.
 
 ## Interaction direction
 
@@ -42,7 +42,7 @@ Show the tutorial after the splash: first explain the Dynamic Portal, then ident
 
 On mobile, hide Explore and Let's Talk in the Retro Neo hero, move the portrait higher, layer the floating cards behind it, and place the first four Dynamic Portal links on the same row as its trigger.
 
-The scratch archive uses a visible pixel refresh animation after reaching 75%, with immediate completion for reduced motion. Unlocked styles appear as buttons below the description; selecting one restores its revealed image and text. Unlocks remain available while navigating scenes during the current page session. The FAQ communicates both pixel-perfect Figma collaboration and Giovani's ability to create his own art style and design independently.
+The scratch archive uses a visible pixel refresh animation after reaching 75% when portfolio motion is enabled, with immediate completion when it is disabled. Unlocked styles appear as buttons below the description; selecting one restores its revealed image and text. Unlocks remain available while navigating scenes during the current page session. The FAQ communicates both pixel-perfect Figma collaboration and Giovani's ability to create his own art style and design independently.
 
 The archive previews include floating cards for Moony-logy, a smaller Cyber Viber orbit and moving square particle, and a Retro Neo image with moving ticker strips.
 

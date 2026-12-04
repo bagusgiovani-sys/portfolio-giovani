@@ -2,6 +2,10 @@
 
 ## Session: 2026-12-04 — Intro and deployment report
 
+- Revamped Cosmic Sketch as a colorful sketchbook galaxy and Pixelazed as a pixel-heavy 2D game scene with a dimensional object. Both retain the coming-soon message and style picker. Production build and targeted lint pass (one existing image warning); visual device review remains pending.
+
+- Scratch refresh investigation: the 75% handler bypassed animation when the operating system requested reduced motion even though portfolio motion was enabled. Aligned it with the portfolio motion setting and made the pixel cover start fully visible before clearing; motion-disabled mode still reveals immediately. TypeScript and targeted lint pass with one existing image warning; device visual confirmation is pending.
+
 - Clarified Pixelazed's planned direction as 2D pixel art with 3D assets inspired by 2D/3D games. Updated its coming-soon page with a pixel-style game scene and dimensional object; the full experience remains future work. TypeScript and targeted lint pass, with one existing image warning; visual review remains pending.
 
 - Increased the mobile hero title by 2 pixels and enlarged and lowered the portrait, moving the ticker down to accommodate it. Visual review remains pending.

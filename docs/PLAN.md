@@ -6,6 +6,8 @@ The full Retro Neo design was recovered from `D:/Exoduseus/Skopos/portfolio-giov
 
 ## Current objective
 
+Revamp the Cosmic Sketch and Pixelazed coming-soon pages into distinct responsive experiences. Cosmic uses expressive splash-art and sketchbook space imagery; Pixelazed uses a 2D pixel-game setting with dimensional objects. Keep the style picker usable, preserve the coming-soon message, verify layout and build, and commit the completed updates.
+
 Replace the Cosmic Sketch experience with a responsive work-in-progress landing page and add Pixelazed (2D / 3D) as a second selectable, persistent coming-soon style. Keep a working style selector on both placeholders, preserve existing portfolio styles, then validate the build and theme switching.
 
 1. Add Cosmic Sketch as a third saved theme, preserving existing theme selection and defaults.
