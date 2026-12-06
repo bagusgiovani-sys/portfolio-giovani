@@ -1,5 +1,9 @@
 # progress.md — Development Log
 
+## Session: 2026-12-06 — Mobile hero refinements
+
+- Objective: increase the floating-card gaps by 5%, make the closed Let's Talk button 5% smaller and move it right, and raise the horizontal ticker behind the portrait. Updated mobile CSS; production build and diff check pass. Visual review on a device remains the next step; no blockers.
+
 ## Session: 2026-12-04 — Intro and deployment report
 
 - Rebuilt the coming-soon pages without the previous boxed, hard-shadow styling. Cosmic Sketch now uses an original illustrated splash-art galaxy; Pixelazed uses an original HD-2D-inspired forest with a pixel traveler and dimensional trees, following the Octopath Traveler reference. Production build and targeted lint pass. Browser preview could not connect, so desktop/mobile visual verification is pending.
