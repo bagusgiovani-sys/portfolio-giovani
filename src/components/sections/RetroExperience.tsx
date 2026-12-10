@@ -23,6 +23,7 @@ export default function RetroExperience() {
   const motionEnabled = usePortfolioMotion()
   const touch = useRef<{ x: number; y: number } | null>(null)
   const go = useCallback((next: number) => { const target = Math.max(0, Math.min(scenes.length - 1, next)); if (target === index) return; setDirection(target > index ? 1 : -1); setIndex(target); setWipe(value => value + 1) }, [index])
+  useEffect(() => { window.dispatchEvent(new CustomEvent('portfolio-scene-changed', { detail: index })) }, [index])
   useEffect(() => {
     const navigate = (event: Event) => { const id = (event as CustomEvent<string>).detail; const next = scenes.findIndex(scene => scene.id === id); if (next >= 0) go(next) }
     const keys = (event: KeyboardEvent) => { if (event.altKey || event.metaKey || event.ctrlKey || /INPUT|TEXTAREA|SELECT/.test((event.target as HTMLElement).tagName)) return; if (event.key === 'ArrowRight') go(index + 1); if (event.key === 'ArrowLeft') go(index - 1) }

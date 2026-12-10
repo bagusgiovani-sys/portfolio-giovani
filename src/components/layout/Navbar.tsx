@@ -13,7 +13,13 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [tourOpen, setTourOpen] = useState(false)
+  const [sceneIndex, setSceneIndex] = useState(0)
   const islandRef = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const updateScene = (event: Event) => setSceneIndex((event as CustomEvent<number>).detail)
+    window.addEventListener('portfolio-scene-changed', updateScene)
+    return () => window.removeEventListener('portfolio-scene-changed', updateScene)
+  }, [])
   useEffect(() => {
     const openTour = (event: Event) => { if (theme !== 'original') { const open = (event as CustomEvent<boolean>).detail; setTourOpen(open); setIsOpen(open) } }
     window.addEventListener('portfolio-tour-open', openTour)
@@ -64,7 +70,10 @@ export default function Navbar() {
       { label: 'Feedback', href: '#feedback' }, { label: 'FAQ', href: '#faq' }, { label: 'Contact', href: '#contact' },
     ]
     return <div className={`portal-wrapper ${isOpen ? 'portal-wrapper-open' : ''}`}>
-    {theme === 'retro' && <div className="scene-key-hints" aria-label="Use the left and right arrow keys to change slides"><span><kbd aria-hidden="true">◀</kbd> LEFT KEY <b>|</b> PREVIOUS SLIDE</span><span>RIGHT KEY <b>|</b> NEXT SLIDE <kbd aria-hidden="true">▶</kbd></span></div>}
+    <div className="scene-arrow-controls" aria-label="Scene navigation">
+      {sceneIndex > 0 && <button type="button" className="scene-arrow scene-arrow-prev" aria-label="Previous slide" tabIndex={isOpen ? -1 : 0} onClick={() => handleNavClick(islandLinks[sceneIndex - 1].href)}><span aria-hidden="true"><i /><i /><i /></span></button>}
+      {sceneIndex < islandLinks.length - 1 && <button type="button" className="scene-arrow scene-arrow-next" aria-label="Next slide" tabIndex={isOpen ? -1 : 0} onClick={() => handleNavClick(islandLinks[sceneIndex + 1].href)}><span aria-hidden="true"><i /><i /><i /></span></button>}
+    </div>
     <header ref={islandRef} className={`retro-island ${isOpen ? 'island-open' : ''}`} onPointerEnter={event => { if (event.pointerType === 'mouse') setIsOpen(true) }} onPointerLeave={event => { if (event.pointerType === 'mouse' && !tourOpen) setIsOpen(false) }} onBlur={event => { if (!tourOpen && !event.currentTarget.contains(event.relatedTarget as Node | null)) setIsOpen(false) }}>
       <div className="island-side island-left" aria-hidden={!isOpen}><nav aria-label="Portfolio scenes">{islandLinks.slice(0, 4).map(link => <button tabIndex={isOpen ? 0 : -1} key={link.href} type="button" onClick={() => handleNavClick(link.href)}>{link.label}</button>)}</nav></div>
       <button type="button" data-tutorial="dynamic-portal" className="island-trigger" onClick={() => setIsOpen(value => !value)} aria-expanded={isOpen} aria-label={isOpen ? 'Close navigation' : 'Open navigation'}><span className="island-dpad" aria-hidden="true"><i>&#9650;</i><i>&#9664;</i><i>&#9654;</i><i>&#9660;</i></span><span className="island-trigger-brand" aria-hidden="true">GIO<span>.</span></span></button>

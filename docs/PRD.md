@@ -20,7 +20,7 @@ On mobile, hide the extra caption beneath the hero description and give the port
 
 The hero portrait has a relaxed variation, with a black-and-white high-collared retro kemeja, wavy hair, the face angled toward the laptop and eyes toward the viewer. Vertical swipes scroll within a scene rather than changing scenes; horizontal navigation remains available.
 
-The expanded desktop Dynamic Portal keeps its tabs in one row, with the command at the far left and art-style picker at the far right. On desktop and mobile, the center D-pad transitions into the GIO mark when expanded. The case-insensitive command `expeliarmus` reveals a hero-portrait selector. Selection updates the actual Retro Neo hero and persists on that browser; existing portraits remain available. The command is a playful easter egg, not authentication. A new variation has a cooler expression and flatter cel-shaded skin.
+The expanded desktop Dynamic Portal keeps its tabs in one row, with the command at the far left and art-style picker at the far right. On desktop and mobile, animated pixel-wave arrows beside the closed portal navigate adjacent scenes; home shows only next and the last scene only previous. The mobile hero's floating cards have more vertical space while the first stays anchored. The center D-pad transitions into the GIO mark when expanded. The case-insensitive command `expeliarmus` reveals a hero-portrait selector. Selection updates the actual Retro Neo hero and persists on that browser; existing portraits remain available. The command is a playful easter egg, not authentication. A new variation has a cooler expression and flatter cel-shaded skin.
 
 Place the art-style picker directly after the portal's last navigation tab and animate its menu as a sliding dropdown.
 

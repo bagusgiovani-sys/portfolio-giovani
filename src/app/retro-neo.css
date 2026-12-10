@@ -246,3 +246,17 @@ html[data-portfolio-motion=on] .journey-connector:before{animation:journey-conne
 @keyframes journey-fast-drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
 html[data-portfolio-motion=on] .journey-connector:before{animation:journey-connect .16s ease-out both}html[data-portfolio-motion=on] .journey-connector i{animation:journey-dot .18s linear both}html[data-portfolio-motion=on] .journey-chapter{animation:journey-fast-drop .2s ease-out both}
 .journey-route button small{text-align:center;overflow-wrap:anywhere}.journey-chapter h2{overflow-wrap:anywhere}
+
+/* Scene controls flank the portal and ripple outward in stepped pixels. */
+.scene-arrow-controls{position:absolute;top:13px;left:50%;width:190px;height:52px;transform:translateX(-50%);pointer-events:none;transition:opacity .2s}
+.scene-arrow{position:absolute;top:4px;width:44px;height:44px;display:grid;place-items:center;pointer-events:auto;cursor:pointer;background:transparent;color:#1b1d1f}
+.scene-arrow-prev{left:0}.scene-arrow-next{right:0}.scene-arrow:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.scene-arrow span{display:flex;align-items:center;gap:2px}.scene-arrow-prev span{flex-direction:row-reverse}
+.scene-arrow i{display:block;width:7px;height:13px;background:currentColor;clip-path:polygon(0 0,40% 0,40% 23%,70% 23%,70% 38%,100% 38%,100% 62%,70% 62%,70% 77%,40% 77%,40% 100%,0 100%,0 77%,30% 77%,30% 62%,60% 62%,60% 38%,30% 38%,30% 23%,0 23%);animation:scene-arrow-wave 1.2s steps(3,end) infinite}
+.scene-arrow-prev i{transform:scaleX(-1)}.scene-arrow i:nth-child(2){animation-delay:.14s}.scene-arrow i:nth-child(3){animation-delay:.28s}
+@keyframes scene-arrow-wave{0%,100%{opacity:.25}50%{opacity:1}}
+.portal-wrapper-open .scene-arrow-controls{opacity:0;visibility:hidden}
+@media(max-width:767px){.scene-arrow-controls{width:180px}}
+@media(prefers-reduced-motion:reduce){.scene-arrow i{animation:none;opacity:1}}
+html[data-portfolio-motion=off] .scene-arrow i{animation:none;opacity:1}
+@media(max-width:767px){.retro-cards{gap:18px}}

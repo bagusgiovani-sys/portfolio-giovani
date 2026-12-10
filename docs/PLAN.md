@@ -6,6 +6,8 @@ The full Retro Neo design was recovered from `D:/Exoduseus/Skopos/portfolio-giov
 
 ## Current objective
 
+Retro navigation and mobile hero refinement: sync animated previous/next portal arrows to the current scene, hide unavailable directions at the endpoints, increase the mobile card gaps without moving the first card, and validate navigation and styling.
+
 Correct the coming-soon art directions: Cosmic Sketch needs expressive paint splashes, visible sketchwork and cel shading; Pixelazed needs HD-2D like Octopath Traveler, with 2D pixel elements in a richly lit dimensional environment including trees. Generate original illustrations, integrate them into responsive pages without neo-brutalist box shadows, retain theme switching, and validate.
 
 Revamp the Cosmic Sketch and Pixelazed coming-soon pages into distinct responsive experiences. Cosmic uses expressive splash-art and sketchbook space imagery; Pixelazed uses a 2D pixel-game setting with dimensional objects. Keep the style picker usable, preserve the coming-soon message, verify layout and build, and commit the completed updates.
